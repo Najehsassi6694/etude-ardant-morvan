@@ -98,50 +98,7 @@ ul { margin: 0 0 1em; }
 .btn-light { border-color: #fff; color: #fff; background: transparent; }
 .btn-light:hover { background: #fff; color: var(--navy); }
 
-/* ---------- En-tête ---------- */
-.topbar { background: var(--navy-dark); color: #c9d1dc; font-size: .85rem; }
-.topbar .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 20px; padding-top: 7px; padding-bottom: 7px; }
-.topbar a { color: #fff; text-decoration: none; }
-
-.site-header { background: #fff; border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 50; }
-.site-header .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 84px; }
-.logo { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy); }
-.logo-text strong { display: block; font-family: var(--serif); font-size: 1.25rem; line-height: 1.2; }
-.logo-text span { font-size: .85rem; color: var(--muted); }
-
-.main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
-.main-nav a {
-  display: block;
-  padding: 30px 13px;
-  font-size: .88rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: .03em;
-  text-decoration: none;
-  color: var(--text);
-  border-bottom: 3px solid transparent;
-}
-.main-nav a:hover, .main-nav a[aria-current="page"] { color: var(--navy); border-bottom-color: var(--bordeaux); }
-.nav-toggle { display: none; background: none; border: 1px solid var(--border); border-radius: 3px; width: 46px; height: 42px; cursor: pointer; color: var(--navy); }
-.header-cta { white-space: nowrap; }
-
-.logo-text strong { white-space: nowrap; }
-.site-header.is-scrolled { box-shadow: 0 4px 14px rgba(0, 0, 0, .08); }
-@media (max-width: 1240px) {
-  .header-cta { display: none; }
-}
-@media (max-width: 1100px) {
-  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; }
-  .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid var(--border); box-shadow: 0 8px 16px rgba(0,0,0,.08); }
-  .main-nav.is-open { display: block; }
-  .main-nav ul { flex-direction: column; padding: 0 20px 10px; }
-  .main-nav a { padding: 14px 0; border-bottom: 1px solid var(--border); }
-  .main-nav a[aria-current="page"] { border-bottom-color: var(--border); color: var(--bordeaux); }
-}
-@media (max-width: 560px) {
-  .topbar .topbar-hours { display: none; }
-  .logo-text strong { font-size: 1.1rem; }
-}
+/* ---------- En-tête : voir bloc « En-tête (refonte) » ---------- */
 
 /* ---------- Accueil : bandeau ---------- */
 .hero {
@@ -444,27 +401,14 @@ button:disabled { opacity: .7; cursor: wait; }
 }
 
 /* ---------- Identité notariale ---------- */
-.logo { gap: 16px; }
-.logo-ndf { height: 64px; width: auto; flex: none; }
-.logo-text { border-left: 1px solid var(--border); padding-left: 16px; }
 .footer-ndf { height: 60px; width: auto; margin-bottom: 14px; }
-@media (max-width: 600px) {
-  .logo-ndf { height: 50px; }
-  .logo { gap: 12px; }
-  .logo-text { padding-left: 12px; }
-}
 
 /* Réseaux sociaux des Notaires de France */
 .social { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; }
 .social a { display: flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; color: inherit; text-decoration: none; transition: background .2s, color .2s; }
-.social-top a { width: 26px; height: 26px; color: rgba(255, 255, 255, .85); }
-.social-top a:hover { background: rgba(255, 255, 255, .15); color: #fff; }
-.social-top svg { width: 14px; height: 14px; }
-.topbar .container { align-items: center; }
 .footer-social { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid rgba(255, 255, 255, .15); padding: 18px 0; margin-top: 10px; font-size: .92rem; }
 .social-footer a { border: 1px solid rgba(255, 255, 255, .35); color: #fff; width: 36px; height: 36px; }
 .social-footer a:hover { background: #fff; color: var(--navy); }
-@media (max-width: 700px) { .social-top { display: none; } }
 
 /* Office équipé visioconférence */
 .visio-badge { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-left: 4px solid var(--bordeaux); background: #fff; color: var(--navy); text-decoration: none; line-height: 1.25; }
@@ -478,13 +422,84 @@ button:disabled { opacity: .7; cursor: wait; }
 .visio-footer { margin-top: 16px; background: transparent; border-color: rgba(255, 255, 255, .3); border-left-color: #fff; color: #fff; display: inline-flex; }
 .visio-footer svg, .visio-footer strong { color: #fff; }
 .visio-footer small { color: rgba(255, 255, 255, .75); }
-.main-nav a { white-space: nowrap; }
-.site-header .container { gap: 24px; }
-@media (max-width: 1440px) { .header-cta { display: none; } }
-.topbar-right { display: flex; align-items: center; gap: 14px; }
-.topbar-cta { background: var(--bordeaux); color: #fff !important; text-decoration: none; font-weight: 600; padding: 5px 14px; border-radius: 2px; white-space: nowrap; }
-.topbar-cta:hover { background: #a3364a; }
-.logo-ndf { height: 70px; }
-@media (max-width: 1240px) { .topbar-hours { display: none; } }
-@media (max-width: 600px) { .logo-ndf { height: 52px; } .topbar .container > span:first-of-type:not(.topbar-hours) { display: none; } .topbar .container { justify-content: center; } }
-@media (max-width: 600px) { .topbar-cta { display: none; } }
+
+/* ---------- En-tête (refonte) ---------- */
+/* Bandeau blanc (logo, téléphone, rendez-vous) puis barre de menu bleue.
+   Au défilement, seule la barre de menu reste visible. */
+.site-header { position: sticky; top: -112px; z-index: 50; background: #fff; }
+.header-main .container { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 112px; }
+
+.logo { display: flex; align-items: center; gap: 20px; text-decoration: none; color: var(--navy); }
+.logo-ndf { height: 88px; width: auto; flex: none; }
+.logo-text { display: block; border-left: 1px solid var(--border); padding-left: 20px; line-height: 1.2; }
+.logo-text small { display: block; font-size: .78rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--bordeaux); margin-bottom: 4px; }
+.logo-text strong { display: block; font-family: var(--serif); font-size: 1.6rem; white-space: nowrap; }
+.logo-text > span { display: block; font-size: .92rem; color: var(--muted); margin-top: 4px; }
+
+.header-contact { display: flex; align-items: center; gap: 28px; }
+.header-phone { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--navy); }
+.header-phone svg { color: var(--bordeaux); flex: none; }
+.header-phone small { display: block; font-size: .8rem; color: var(--muted); }
+.header-phone strong { display: block; font-size: 1.2rem; letter-spacing: .02em; }
+.header-phone:hover strong { color: var(--bordeaux); }
+.header-cta { white-space: nowrap; }
+
+.main-nav { background: var(--navy); }
+.main-nav .container { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.main-nav ul { list-style: none; margin: 0; padding: 0; display: flex; }
+.main-nav a {
+  display: block; padding: 16px 18px; color: #fff; text-decoration: none; white-space: nowrap;
+  font-size: .86rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase;
+  border-bottom: 3px solid transparent;
+}
+.main-nav li:first-child a { padding-left: 0; }
+.main-nav a:hover { background: rgba(255, 255, 255, .08); }
+.main-nav li:first-child a:hover { background: none; color: #dfe5ee; }
+.main-nav a[aria-current="page"] { border-bottom-color: #c25566; }
+.site-header.is-scrolled .main-nav { box-shadow: 0 4px 14px rgba(0, 0, 0, .15); }
+
+.social-nav a { width: 30px; height: 30px; color: rgba(255, 255, 255, .85); }
+.social-nav a:hover { background: rgba(255, 255, 255, .15); color: #fff; }
+.social-nav svg { width: 15px; height: 15px; }
+
+.nav-toggle { display: none; align-items: center; gap: 8px; background: none; border: 1px solid var(--border); border-radius: 3px; height: 44px; padding: 0 14px; cursor: pointer; color: var(--navy); font: inherit; font-weight: 600; }
+.property-aside { top: 80px; }
+
+@media (max-width: 1240px) {
+  .main-nav a { padding: 16px 12px; font-size: .82rem; }
+  .header-phone small { display: none; }
+}
+@media (max-width: 1080px) {
+  .social-nav { display: none; }
+}
+@media (max-width: 960px) {
+  .site-header { top: 0; box-shadow: 0 1px 0 var(--border); }
+  .header-main .container { height: 84px; }
+  .logo-ndf { height: 64px; }
+  .logo { gap: 14px; }
+  .logo-text { padding-left: 14px; }
+  .logo-text strong { font-size: 1.3rem; }
+  .header-contact { display: none; }
+  .nav-toggle { display: inline-flex; }
+  .main-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; box-shadow: 0 10px 20px rgba(0, 0, 0, .15); }
+  .main-nav.is-open { display: block; }
+  .main-nav .container { display: block; padding-top: 6px; padding-bottom: 16px; }
+  .main-nav ul { flex-direction: column; }
+  .main-nav a, .main-nav li:first-child a { padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .12); }
+  .main-nav a[aria-current="page"] { border-bottom-color: rgba(255, 255, 255, .12); color: #f0b7c0; }
+  .main-nav .social-nav { display: flex; margin-top: 14px; }
+}
+@media (max-width: 480px) {
+  .header-main .container { height: 74px; gap: 10px; }
+  .logo-ndf { height: 52px; }
+  .logo { gap: 10px; }
+  .logo-text { padding-left: 10px; }
+  .logo-text small { font-size: .66rem; letter-spacing: .08em; margin-bottom: 2px; }
+  .logo-text strong { font-size: 1.12rem; }
+  .logo-text > span { display: none; }
+  .nav-toggle span { display: none; }
+  .nav-toggle { padding: 0 11px; }
+}
+@media (max-width: 960px) { .main-nav ul.social-nav { flex-direction: row; gap: 10px; } .main-nav .social-nav a { width: 40px; height: 40px; border: 1px solid rgba(255, 255, 255, .3); padding: 0; } }
+.main-nav .social-nav li a, .main-nav .social-nav li:first-child a { display: flex; align-items: center; justify-content: center; padding: 0; border-bottom: 0; letter-spacing: 0; }
+@media (max-width: 960px) { .main-nav .social-nav li a, .main-nav .social-nav li:first-child a { border: 1px solid rgba(255, 255, 255, .3); } }
