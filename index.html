@@ -1,970 +1,270 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Ardant &amp; Morvan Notaires</title>
-<meta name="description" content="Étude Ardant & Morvan, notaires associés à Blois (Loir-et-Cher) : immobilier, famille, successions, entreprise. Prise de rendez-vous, annonces et simulateur de frais.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style>
-/* Layout : une page en bandes horizontales, alternant pierre de tuffeau et ardoise, comme les façades du Val de Loire. */
-:root{
-  --stone:#F3F2EE;      /* tuffeau clair */
-  --stone-2:#E7E5DF;
-  --paper:#FFFFFF;
-  --ink:#1C2630;        /* ardoise */
-  --ink-soft:#4E5C68;
-  --slate:#2B3843;
-  --brass:#8C6A2C;      /* laiton du sceau */
-  --brass-soft:#EFE6D3;
-  --line:#D6D3CB;
-  --on-slate:#ECEAE4;
-  --on-slate-soft:#A9B3BB;
-  --ok:#2F6B4F;
-  --err:#A23B2C;
-  --shadow:0 1px 2px rgba(28,38,48,.06),0 8px 24px rgba(28,38,48,.08);
-  --f-display:"Cormorant Garamond","Garamond","Times New Roman",serif;
-  --f-body:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --f-mono:"IBM Plex Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
-  --r:4px;
-  --gut-l:max(16px,env(safe-area-inset-left,0px));
-  --gut-r:max(16px,env(safe-area-inset-right,0px));
-}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --stone:#14191E;--stone-2:#1B2229;--paper:#1E262E;--ink:#E9E7E1;--ink-soft:#A8B2BA;--slate:#0E1317;
-  --brass:#CDAA66;--brass-soft:#2C2719;--line:#2E3841;--on-slate:#E9E7E1;--on-slate-soft:#97A2AB;
-  --ok:#6FBF97;--err:#E58A7B;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}}
-:root[data-theme="dark"]{
-  --stone:#14191E;--stone-2:#1B2229;--paper:#1E262E;--ink:#E9E7E1;--ink-soft:#A8B2BA;--slate:#0E1317;
-  --brass:#CDAA66;--brass-soft:#2C2719;--line:#2E3841;--on-slate:#E9E7E1;--on-slate-soft:#97A2AB;
-  --ok:#6FBF97;--err:#E58A7B;--shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);color-scheme:dark}
-
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-.price,.total,.fact b{font-variant-numeric:tabular-nums lining-nums}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{background:var(--stone);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
-a{color:inherit}
-img{max-width:100%;height:auto;display:block}
-@media (max-width:640px){.topbar .hours-top{display:none}.brand-sub{letter-spacing:.08em;white-space:nowrap}}
-h1,h2,h3{font-family:var(--f-display);font-weight:600;line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.005em}
-h2{font-size:clamp(2rem,4vw,2.9rem)}
-h3{font-size:1.5rem}
-p{margin:0}
-:focus-visible{outline:2px solid var(--brass);outline-offset:3px;border-radius:2px}
-.wrap{max-width:1200px;margin:0 auto;padding-left:var(--gut-l);padding-right:var(--gut-r)}
-.band{padding-block:clamp(64px,9vw,112px)}
-.band--paper{background:var(--paper)}
-.band--slate{background:var(--slate);color:var(--on-slate)}
-.eyebrow{font-family:var(--f-mono);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--brass);display:flex;align-items:center;gap:10px}
-.eyebrow::before{content:"";width:28px;height:1px;background:currentColor}
-.lead{font-size:1.125rem;color:var(--ink-soft);max-width:62ch}
-.band--slate .lead{color:var(--on-slate-soft)}
-.sec-head{display:grid;gap:16px;margin-bottom:48px;max-width:760px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 .95rem/1 var(--f-body);padding:15px 22px;border-radius:var(--r);border:1px solid transparent;cursor:pointer;text-decoration:none;transition:background .2s,color .2s,border-color .2s,transform .2s}
-.btn--brass{background:var(--brass);color:#fff}
-:root[data-theme="dark"] .btn--brass{color:#14191E}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn--brass{color:#14191E}}
-.btn--brass:hover{transform:translateY(-1px);filter:brightness(1.07)}
-.btn--ghost{border-color:var(--line);color:var(--ink);background:transparent}
-.btn--ghost:hover{border-color:var(--ink)}
-.mono{font-family:var(--f-mono);font-variant-numeric:tabular-nums}
-
-/* Barre utilitaire + en-tête */
-.topbar{background:var(--slate);color:var(--on-slate-soft);font-size:.8rem}
-.topbar .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:8px}
-.topbar a{color:var(--on-slate);text-decoration:none}
-.topbar span b{color:var(--on-slate);font-weight:600}
-header.site{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--paper);border-bottom:1px solid var(--line)}
-header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
-.brand{display:flex;align-items:center;gap:14px;text-decoration:none;min-width:0}
-.brand svg{flex:none}
-.brand-name{font-family:var(--f-display);font-size:1.45rem;font-weight:700;line-height:1;white-space:nowrap}
-.brand-sub{display:block;font-family:var(--f-mono);font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-top:5px}
-nav.main ul{list-style:none;display:flex;gap:2px;margin:0;padding:0}
-nav.main a{display:block;padding:10px 12px;font-size:.9rem;font-weight:500;text-decoration:none;color:var(--ink-soft);border-radius:var(--r);position:relative}
-nav.main a:hover,nav.main a.is-active{color:var(--ink)}
-nav.main a.is-active::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:1px;background:var(--brass)}
-.head-cta{display:flex;align-items:center;gap:8px}
-.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:var(--r);width:44px;height:44px;cursor:pointer;color:var(--ink)}
-@media (max-width:1060px){
-  nav.main{position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);display:none}
-  nav.main.open{display:block}
-  nav.main ul{flex-direction:column;padding:8px var(--gut-r) 16px var(--gut-l)}
-  nav.main a{padding:14px 4px;font-size:1rem;border-bottom:1px solid var(--line)}
-  nav.main a.is-active::after{display:none}
-  .menu-btn{display:inline-grid;place-items:center}
-}
-@media (max-width:560px){.head-cta .btn{display:none}.brand-name{font-size:1.25rem}}
-
-/* Hero */
-.hero{background:var(--paper);border-bottom:1px solid var(--line)}
-.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(48px,7vw,96px)}
-.hero h1{font-size:clamp(2.6rem,6vw,4.6rem);font-weight:600;margin-block:20px 24px}
-.hero h1 em{font-style:italic;color:var(--brass);font-weight:500}
-.hero .lead{margin-bottom:32px}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px}
-.hero-fig{position:relative;margin:0}
-.hero-fig img{width:100%;aspect-ratio:1/1;max-height:560px;object-fit:cover;border-radius:var(--r);object-position:40% 50%}
-.hero-fig figcaption{position:absolute;left:-24px;bottom:32px;background:var(--slate);color:var(--on-slate);padding:18px 22px;border-radius:var(--r);box-shadow:var(--shadow);max-width:270px}
-.hero-fig figcaption .mono{display:block;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--on-slate-soft);margin-bottom:6px}
-.hero-fig figcaption strong{font-family:var(--f-display);font-size:1.35rem;font-weight:600;line-height:1.2;display:block}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero-fig img{aspect-ratio:16/11}.hero-fig figcaption{left:16px;bottom:16px}}
-
-/* Parcours rapides */
-.paths{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--line);border-radius:var(--r);background:var(--paper);margin-top:-1px}
-.path{padding:22px 20px;text-decoration:none;border-right:1px solid var(--line);display:grid;gap:6px;transition:background .2s}
-.path:last-child{border-right:0}
-.path:hover{background:var(--brass-soft)}
-.path .k{font-family:var(--f-mono);font-size:.7rem;letter-spacing:.12em;color:var(--brass);text-transform:uppercase}
-.path strong{font-family:var(--f-display);font-size:1.3rem;font-weight:600;line-height:1.15}
-.path span:last-child{font-size:.85rem;color:var(--ink-soft)}
-@media (max-width:900px){.paths{grid-template-columns:1fr 1fr}.path{border-bottom:1px solid var(--line)}.path:nth-child(2n){border-right:0}.path:last-child{grid-column:1/-1;border-bottom:0}}
-.paths-wrap{padding-block:40px 0}
-
-/* Chiffres */
-.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:56px;border-top:1px solid var(--line)}
-.fact{padding:24px 20px 0 0}
-.fact b{display:block;font-family:var(--f-display);font-size:2.6rem;font-weight:600;line-height:1;font-variant-numeric:lining-nums}
-.fact span{font-size:.88rem;color:var(--ink-soft)}
-@media (max-width:700px){.facts{grid-template-columns:1fr 1fr;row-gap:12px}}
-
-/* L'étude */
-.etude-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,88px);align-items:start}
-.etude-grid > *{min-width:0}
-.etude-text{display:grid;gap:20px}
-.etude-text p{color:var(--ink-soft);max-width:60ch}
-.etude-text .quote{font-family:var(--f-display);font-size:1.6rem;font-style:italic;line-height:1.35;color:var(--ink);border-left:2px solid var(--brass);padding-left:20px}
-.etude-photo img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r)}
-.timeline{list-style:none;margin:32px 0 0;padding:0;display:grid}
-.timeline li{display:grid;grid-template-columns:72px 1fr;gap:18px;padding:16px 0;border-top:1px solid var(--line)}
-.timeline .y{font-family:var(--f-mono);font-size:.9rem;color:var(--brass);padding-top:2px}
-.timeline strong{display:block;font-weight:600}
-.timeline span{font-size:.9rem;color:var(--ink-soft)}
-@media (max-width:860px){.etude-grid{grid-template-columns:1fr}}
-
-/* Expertises */
-.domains{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);overflow:hidden}
-.domain{background:var(--slate);padding:32px 28px;display:grid;gap:14px;align-content:start}
-.domain .num{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.14em;color:var(--brass);text-transform:uppercase}
-.domain h3{font-size:1.75rem;color:var(--on-slate)}
-.domain p{color:var(--on-slate-soft);font-size:.95rem}
-.domain ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:6px}
-.domain li{font-size:.9rem;color:var(--on-slate);padding-left:18px;position:relative}
-.domain li::before{content:"";position:absolute;left:0;top:.72em;width:8px;height:1px;background:var(--brass)}
-.domain--cta{background:var(--brass-soft);color:var(--ink)}
-.domain--cta h3{color:var(--ink)}
-.domain--cta p{color:var(--ink-soft)}
-@media (max-width:960px){.domains{grid-template-columns:1fr 1fr}}
-@media (max-width:620px){.domains{grid-template-columns:1fr}}
-
-/* Équipe */
-.team{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.person{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
-.portrait{aspect-ratio:5/4;display:grid;place-items:center;background:var(--stone-2);position:relative;overflow:hidden}
-.portrait svg{width:58%;height:auto}
-.person-body{padding:24px;display:grid;gap:10px;align-content:start}
-.person-body .role{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
-.person-body h3{font-size:1.65rem}
-.person-body p{font-size:.92rem;color:var(--ink-soft)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-.tag{font-size:.75rem;padding:4px 10px;border:1px solid var(--line);border-radius:99px;color:var(--ink-soft)}
-.staff{margin-top:40px;display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--line);padding-top:28px}
-.staff h4{margin:0 0 8px;font-size:.8rem;font-family:var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);font-weight:500}
-.staff p{font-size:.92rem}
-@media (max-width:900px){.team{grid-template-columns:1fr 1fr}.staff{grid-template-columns:1fr 1fr}}
-@media (max-width:620px){.team{grid-template-columns:1fr}}
-
-/* Annonces */
-.ann-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:32px}
-.ann-head .sec-head{margin-bottom:0}
-.filters{display:flex;gap:6px;flex-wrap:wrap}
-.filters button{font:500 .88rem var(--f-body);padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:transparent;color:var(--ink-soft);cursor:pointer}
-.filters button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
-.listings{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
-.listing{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:grid;grid-template-rows:auto 1fr}
-.listing-img{position:relative}
-.listing-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
-.badge{position:absolute;top:14px;left:14px;font:600 .72rem var(--f-body);letter-spacing:.06em;text-transform:uppercase;padding:6px 10px;border-radius:var(--r);background:var(--paper);color:var(--ink)}
-.badge--live{background:var(--brass);color:#fff}
-.listing-body{padding:22px;display:grid;gap:10px;align-content:start}
-.listing-body .loc{font-family:var(--f-mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
-.listing-body h3{font-size:1.4rem}
-.specs{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.86rem;color:var(--ink-soft)}
-.price-row{display:flex;justify-content:space-between;align-items:end;gap:12px;border-top:1px solid var(--line);padding-top:14px;margin-top:4px}
-.price{font-family:var(--f-display);font-size:1.8rem;font-weight:700;line-height:1}
-.price small{display:block;font-family:var(--f-body);font-size:.72rem;font-weight:500;color:var(--ink-soft);margin-top:6px;line-height:1.4}
-.dpe{display:flex;gap:2px;align-items:end}
-.dpe i{width:12px;height:16px;border-radius:2px;font:700 .6rem/16px var(--f-body);color:#fff;text-align:center;font-style:normal;opacity:.35}
-.dpe i.on{opacity:1;height:24px;width:18px;line-height:24px;font-size:.72rem}
-.dpe .A{background:#1E8E4E}.dpe .B{background:#4CAF50}.dpe .C{background:#9BC93B}.dpe .D{background:#E8C51A;color:#222}.dpe .E{background:#F0A02A;color:#222}.dpe .F{background:#E5652A}.dpe .G{background:#D0302A}
-.ref{font-family:var(--f-mono);font-size:.7rem;color:var(--ink-soft)}
-.ann-note{margin-top:24px;font-size:.85rem;color:var(--ink-soft);max-width:80ch}
-@media (max-width:960px){.listings{grid-template-columns:1fr 1fr}}
-@media (max-width:620px){.listings{grid-template-columns:1fr}}
-
-/* Simulateur */
-.sim{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(24px,4vw,56px);align-items:start}
-.sim > *{min-width:0}
-.sim-form{display:grid;gap:22px}
-.field{display:grid;gap:8px}
-.field label,.field legend{font-size:.85rem;font-weight:600}
-.field .hint{font-size:.8rem;color:var(--ink-soft)}
-.input{font:500 1rem var(--f-body);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:13px 14px;width:100%}
-.input:focus{outline:2px solid var(--brass);outline-offset:0;border-color:transparent}
-.money{position:relative}
-.money .input{padding-right:40px;font-family:var(--f-mono);font-size:1.15rem}
-.money::after{content:"€";position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--ink-soft)}
-fieldset{border:0;margin:0;padding:0;min-width:0}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--paper)}
-.seg label{display:block;cursor:pointer}
-.seg input{position:absolute;opacity:0;pointer-events:none}
-.seg span{display:block;text-align:center;padding:12px;font-size:.92rem;font-weight:500;color:var(--ink-soft)}
-.seg input:checked + span{background:var(--ink);color:var(--paper)}
-.seg input:focus-visible + span{outline:2px solid var(--brass);outline-offset:-2px}
-input[type=range]{width:100%;accent-color:var(--brass)}
-.sim-out{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:clamp(22px,3vw,36px)}
-.total-label{font-size:.85rem;color:var(--ink-soft)}
-.total{font-family:var(--f-display);font-size:clamp(2.6rem,5vw,3.6rem);font-weight:700;line-height:1;margin:8px 0 6px}
-.total-pct{font-family:var(--f-mono);font-size:.85rem;color:var(--brass)}
-.stack{display:flex;height:10px;border-radius:99px;overflow:hidden;margin:24px 0 8px;background:var(--stone-2)}
-.stack span{display:block;height:100%;transition:width .3s}
-.s1{background:var(--ink)}.s2{background:var(--brass)}.s3{background:var(--ink-soft)}.s4{background:var(--line)}
-.lines{list-style:none;margin:16px 0 0;padding:0}
-.lines li{display:grid;grid-template-columns:12px 1fr auto;gap:12px;align-items:baseline;padding:12px 0;border-bottom:1px solid var(--line);font-size:.92rem}
-.lines li:last-child{border-bottom:0}
-.lines i{width:10px;height:10px;border-radius:2px;display:block;transform:translateY(1px)}
-.lines small{display:block;color:var(--ink-soft);font-size:.78rem}
-.lines .mono{font-size:.95rem}
-.sim-note{font-size:.8rem;color:var(--ink-soft);margin-top:18px}
-@media (max-width:860px){.sim{grid-template-columns:1fr}}
-
-/* Rendez-vous */
-.rdv{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,5vw,72px);align-items:start}
-.rdv > *{min-width:0}
-.rdv-aside{display:grid;gap:22px}
-.rdv-aside img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:var(--r)}
-.checklist{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.checklist li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:.93rem;color:var(--on-slate-soft)}
-.checklist li::before{content:"";width:14px;height:14px;border:1px solid var(--brass);border-radius:2px;margin-top:5px}
-.checklist b{color:var(--on-slate);font-weight:600}
-.form{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:clamp(22px,3.5vw,40px);display:grid;gap:18px;grid-template-columns:1fr 1fr}
-.form .full{grid-column:1/-1}
-.form textarea.input{min-height:110px;resize:vertical}
-.check{display:grid;grid-template-columns:20px 1fr;gap:10px;font-size:.82rem;color:var(--ink-soft);align-items:start}
-.check input{accent-color:var(--brass);width:18px;height:18px;margin:2px 0 0}
-.err-msg{font-size:.78rem;color:var(--err);min-height:1em}
-.input[aria-invalid="true"]{border-color:var(--err)}
-.form-done{grid-column:1/-1;border:1px solid var(--ok);color:var(--ink);background:transparent;padding:18px;border-radius:var(--r);font-size:.92rem}
-.form-done strong{color:var(--ok);display:block;margin-bottom:4px}
-@media (max-width:860px){.rdv{grid-template-columns:1fr}}
-@media (max-width:560px){.form{grid-template-columns:1fr}}
-
-/* Actualités */
-.news{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
-.post{border-top:2px solid var(--ink);padding-top:20px;display:grid;gap:12px;align-content:start}
-.post time{font-family:var(--f-mono);font-size:.75rem;color:var(--ink-soft);letter-spacing:.06em}
-.post .cat{color:var(--brass)}
-.post h3{font-size:1.55rem}
-.post:first-child h3{font-size:2rem}
-.post p{font-size:.94rem;color:var(--ink-soft)}
-.post details summary{cursor:pointer;font-weight:600;font-size:.9rem;list-style:none;color:var(--ink)}
-.post details summary::-webkit-details-marker{display:none}
-.post details summary::after{content:" +";color:var(--brass)}
-.post details[open] summary::after{content:" −"}
-.post details p{margin-top:10px}
-@media (max-width:900px){.news{grid-template-columns:1fr}}
-
-/* Honoraires */
-.fees{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,5vw,72px)}
-.fees > *{min-width:0}
-.table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
-th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
-th{font-weight:600;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
-td.mono{text-align:right;white-space:nowrap}
-@media (max-width:860px){.fees{grid-template-columns:1fr}}
-
-/* Contact */
-.contact{display:grid;grid-template-columns:1fr 1fr 1.2fr;gap:32px}
-.contact > *{min-width:0}
-.contact h3{font-size:1.3rem;margin-bottom:12px}
-.contact address{font-style:normal;line-height:1.8}
-.contact a{text-decoration:none;border-bottom:1px solid var(--line)}
-.contact a:hover{border-color:var(--brass)}
-.hours{width:100%;font-size:.92rem}
-.hours td{padding:8px 0;border-bottom:1px dashed var(--line);vertical-align:top}
-.hours td:first-child{white-space:nowrap;padding-right:16px;font-weight:600}
-.hours td:last-child{text-align:right;font-family:var(--f-mono);font-size:.82rem;line-height:1.6}
-.map{--road:#FFFFFF;--ground:var(--stone-2)}
-:root[data-theme="dark"] .map{--road:#3A4651}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .map{--road:#3A4651}}
-.map{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:var(--stone-2)}
-.map svg{display:block;width:100%;height:auto}
-.map figcaption{font-size:.8rem;color:var(--ink-soft);padding:10px 14px;border-top:1px solid var(--line);background:var(--paper)}
-@media (max-width:960px){.contact{grid-template-columns:1fr 1fr}.contact .map{grid-column:1/-1}}
-@media (max-width:600px){.contact{grid-template-columns:1fr}}
-
-/* Bandeau Loire */
-.loire{position:relative;min-height:340px;display:grid;align-items:end;overflow:hidden;background:var(--slate)}
-.loire img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.loire::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,19,23,0) 30%,rgba(14,19,23,.78) 100%)}
-.loire .wrap{position:relative;z-index:1;padding-block:40px;color:#F3F2EE;width:100%}
-.loire p{font-family:var(--f-display);font-size:clamp(1.6rem,3vw,2.3rem);font-weight:500;max-width:30ch;line-height:1.2}
-.loire small{display:block;margin-top:10px;font-family:var(--f-mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:#C9CED2}
-
-/* Pied de page */
-footer{background:var(--slate);color:var(--on-slate-soft);font-size:.88rem}
-footer .wrap{padding-block:56px 32px}
-.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
-.foot-grid h4{margin:0 0 12px;color:var(--on-slate);font-size:.78rem;font-family:var(--f-mono);letter-spacing:.12em;text-transform:uppercase;font-weight:500}
-.foot-grid ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-footer a{color:var(--on-slate-soft);text-decoration:none}
-footer a:hover{color:var(--on-slate)}
-footer .brand-name{color:var(--on-slate)}
-footer .brand-sub{color:var(--on-slate-soft)}
-.foot-legal{margin-top:40px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.78rem}
-.linkbtn{background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
-.fiction{font-size:.76rem;color:var(--on-slate-soft);opacity:.85}
-@media (max-width:860px){.foot-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:520px){.foot-grid{grid-template-columns:1fr}}
-
-dialog{border:0;border-radius:var(--r);padding:0;max-width:min(720px,calc(100vw - 32px));max-height:85vh;background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}
-dialog::backdrop{background:rgba(14,19,23,.6)}
-.dlg{padding:clamp(22px,4vw,40px);display:grid;gap:14px;font-size:.92rem}
-.dlg h2{font-size:2rem}
-.dlg h3{font-size:1.2rem;margin-top:10px}
-.dlg p{color:var(--ink-soft)}
-.dlg-close{justify-self:end;position:sticky;top:0}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ardant & Morvan | Notaires associés à Blois</title>
+  <meta name="description" content="Office notarial Ardant & Morvan à Blois : immobilier, famille, successions, donations et droit de l'entreprise. Prise de rendez-vous et biens à vendre.">
+  <meta name="theme-color" content="#1f3352">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Ardant & Morvan | Notaires associés à Blois">
+  <meta property="og:description" content="Office notarial Ardant & Morvan à Blois : immobilier, famille, successions, donations et droit de l'entreprise. Prise de rendez-vous et biens à vendre.">
+  <meta property="og:image" content="https://najehsassi6694.github.io/etude-ardant-morvan/images/loire.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Notary",
+    "name": "Office notarial Ardant & Morvan",
+    "url": "https://najehsassi6694.github.io/etude-ardant-morvan/",
+    "telephone": "+33 2 61 91 41 20",
+    "email": "contact@ardant-morvan-notaires.fr",
+    "image": "https://najehsassi6694.github.io/etude-ardant-morvan/images/loire.jpg",
+    "address": { "@type": "PostalAddress", "streetAddress": "11, rue des Écritoires", "postalCode": "41000", "addressLocality": "Blois", "addressCountry": "FR" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "09:00", "closes": "18:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Friday", "opens": "09:00", "closes": "17:00" }
+    ]
+  }
+  </script>
 </head>
 <body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
 
-<div class="topbar">
-  <div class="wrap">
-    <span class="hours-top">Office notarial ouvert du lundi au vendredi · <b>9 h – 12 h 30 / 14 h – 18 h</b> (vendredi 17 h)</span>
-    <span><a href="tel:+33261914120">02 61 91 41 20</a> · 11, rue des Écritoires, Blois</span>
+  <div class="topbar">
+    <div class="container">
+      <span class="topbar-hours">Lundi au vendredi : 9 h - 12 h 30 et 14 h - 18 h</span>
+      <span><a href="tel:+33261914120">02 61 91 41 20</a> &nbsp;|&nbsp; <a href="mailto:contact@ardant-morvan-notaires.fr">contact@ardant-morvan-notaires.fr</a></span>
+    </div>
   </div>
-</div>
 
-<header class="site">
-  <div class="wrap">
-    <a class="brand" href="#accueil" aria-label="Ardant & Morvan, notaires associés, retour à l'accueil">
-      <svg width="46" height="46" viewBox="0 0 64 64" aria-hidden="true">
-        <circle cx="32" cy="32" r="30" fill="none" stroke="var(--brass)" stroke-width="1.5"/>
-        <circle cx="32" cy="32" r="25.5" fill="none" stroke="var(--brass)" stroke-width=".75" stroke-dasharray="1.2 2.2"/>
-        <path d="M17 27 L32 16 L47 27" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-linejoin="round"/>
-        <text x="32" y="44" text-anchor="middle" font-family="Cormorant Garamond, Garamond, serif" font-size="17" font-weight="700" fill="var(--ink)">A·M</text>
-      </svg>
-      <span>
-        <span class="brand-name">Ardant &amp; Morvan</span>
-        <span class="brand-sub">Notaires associés · Blois</span>
-      </span>
-    </a>
-    <nav class="main" id="nav" aria-label="Navigation principale">
-      <ul>
-        <li><a href="#etude">L'étude</a></li>
-        <li><a href="#expertises">Expertises</a></li>
-        <li><a href="#equipe">Équipe</a></li>
-        <li><a href="#annonces">Annonces</a></li>
-        <li><a href="#simulateur">Frais d'acquisition</a></li>
-        <li><a href="#actualites">Actualités</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-    <div class="head-cta">
-      <a class="btn btn--brass" href="#rendez-vous">Prendre rendez-vous</a>
-      <button class="menu-btn" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Ouvrir le menu">
-        <svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true"><path d="M0 1h20M0 7h20M0 13h20" stroke="currentColor" stroke-width="1.6"/></svg>
+  <header class="site-header">
+    <div class="container">
+      <a class="logo" href="index.html">
+        <svg width="52" height="52" viewBox="0 0 52 52" aria-hidden="true">
+          <circle cx="26" cy="26" r="25" fill="#1f3352"/>
+          <circle cx="26" cy="26" r="21" fill="none" stroke="#ffffff" stroke-opacity=".5"/>
+          <text x="26" y="32" text-anchor="middle" font-family="Georgia, serif" font-size="16" font-weight="700" fill="#ffffff">AM</text>
+        </svg>
+        <span class="logo-text"><strong>Ardant &amp; Morvan</strong><span>Notaires associés à Blois</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html" aria-current="page">Accueil</a></li>
+          <li><a href="office.html">L'office</a></li>
+          <li><a href="expertises.html">Expertises</a></li>
+          <li><a href="annonces.html">Annonces</a></li>
+          <li><a href="frais.html">Frais d'acquisition</a></li>
+          <li><a href="actualites.html">Actualités</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary header-cta" href="contact.html#rendez-vous">Prendre rendez-vous</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-label="Ouvrir le menu">
+        <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="currentColor" stroke-width="2"/></svg>
       </button>
     </div>
-  </div>
-</header>
+  </header>
 
-<main id="accueil">
+  <main id="contenu">
+
   <section class="hero">
-    <div class="wrap">
+    <div class="container">
       <div>
-        <p class="eyebrow">Office notarial à Blois depuis 1931</p>
-        <h1>Les actes qui comptent, <em>rédigés avec exactitude.</em></h1>
-        <p class="lead">Achat d'un logement, mariage, donation, succession ou création de société : nos trois notaires vous conseillent, sécurisent vos engagements et conservent vos actes, en Loir-et-Cher et partout en France.</p>
-        <div class="hero-actions">
-          <a class="btn btn--brass" href="#rendez-vous">Demander un rendez-vous</a>
-          <a class="btn btn--ghost" href="#simulateur">Estimer mes frais d'achat</a>
+        <h1>Office notarial Ardant &amp; Morvan</h1>
+        <p>Depuis 1931, nos notaires accompagnent les familles, les entreprises et les exploitants du Blésois dans leurs projets immobiliers, familiaux et patrimoniaux.</p>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="contact.html#rendez-vous">Prendre rendez-vous</a>
+          <a class="btn btn-light" href="annonces.html">Voir nos biens à vendre</a>
         </div>
       </div>
-      <figure class="hero-fig">
-        <img src="images/signature.jpg" alt="Signature d'un acte sur papier, à un bureau" width="1600" height="1068">
-        <figcaption><span class="mono">Signature à distance</span><strong>Acte électronique depuis votre domicile, en visioconférence.</strong></figcaption>
-      </figure>
+      <aside class="hero-box">
+        <h2>Nous contacter</h2>
+        <ul>
+          <li><strong>Adresse</strong>11, rue des Écritoires, 41000 Blois</li>
+          <li><strong>Téléphone</strong><a href="tel:+33261914120">02 61 91 41 20</a></li>
+          <li><strong>Horaires</strong>Du lundi au vendredi, sur rendez-vous</li>
+        </ul>
+        <a class="btn btn-outline" href="contact.html">Plan d'accès</a>
+      </aside>
     </div>
   </section>
 
-  <div class="wrap paths-wrap">
-    <nav class="paths" aria-label="Accès par projet">
-      <a class="path" href="#immobilier"><span class="k">Je vends, j'achète</span><strong>Immobilier</strong><span>Compromis, acte de vente, prêt</span></a>
-      <a class="path" href="#famille"><span class="k">Je m'unis</span><strong>Couple</strong><span>Contrat de mariage, PACS</span></a>
-      <a class="path" href="#patrimoine"><span class="k">Je transmets</span><strong>Donation</strong><span>Donation-partage, testament</span></a>
-      <a class="path" href="#successions"><span class="k">Un proche est décédé</span><strong>Succession</strong><span>Démarches et déclaration</span></a>
-      <a class="path" href="#entreprise"><span class="k">J'entreprends</span><strong>Entreprise</strong><span>Statuts, cession, bail</span></a>
-    </nav>
-  </div>
+  <section class="section">
+    <div class="container two-cols">
+      <div>
+        <h2>Bienvenue à l'office</h2>
+        <p>Installé rue des Écritoires, à quelques pas du château de Blois, l'office Ardant &amp; Morvan réunit trois notaires et quatorze collaborateurs. Nous intervenons dans tous les domaines du droit notarial, pour les particuliers comme pour les professionnels.</p>
+        <p>Officiers publics nommés par le garde des Sceaux, nos notaires donnent à vos actes la force authentique : une date certaine, une valeur probante et la force exécutoire. Avant chaque signature, nous prenons le temps de vous expliquer vos engagements.</p>
+        <a class="btn btn-outline" href="office.html">Découvrir l'office</a>
+      </div>
+      <img src="images/redaction.jpg" alt="Signature d'un document au stylo-plume" width="1600" height="1068" loading="lazy">
+    </div>
+  </section>
 
-  <section class="band" id="etude">
-    <div class="wrap">
-      <div class="etude-grid">
-        <div class="etude-text">
-          <p class="eyebrow">L'étude</p>
-          <h2>Trois générations d'actes, une même rigueur.</h2>
-          <p>Installée rue des Écritoires, au pied du quartier du château, l'étude accompagne les familles, les agriculteurs et les entreprises du Blésois depuis près d'un siècle. Nous conservons aujourd'hui plus de 140 000 minutes, dont les plus anciennes datent de l'entre-deux-guerres.</p>
-          <p>Officiers publics nommés par le garde des Sceaux, nos notaires confèrent à vos actes la force authentique : une date certaine, une force probante et une force exécutoire. Notre rôle commence bien avant la signature. Nous vérifions, nous expliquons et nous vous conseillons en toute impartialité.</p>
-          <p class="quote">« Un bon acte est celui qu'on n'a jamais besoin de contester. »</p>
-          <ol class="timeline">
-            <li><span class="y">1931</span><div><strong>Me Gaston Ardant reprend l'office</strong><span>Clientèle rurale du Blésois et de la Sologne.</span></div></li>
-            <li><span class="y">1994</span><div><strong>Me Françoise Ardant-Leroux</strong><span>Premier pôle de négociation immobilière de l'étude.</span></div></li>
-            <li><span class="y">2017</span><div><strong>Association avec Me Julien Morvan</strong><span>L'office devient la SELARL Ardant &amp; Morvan.</span></div></li>
-            <li><span class="y">2021</span><div><strong>Premiers actes électroniques à distance</strong><span>Signature en visioconférence, sans déplacement.</span></div></li>
-            <li><span class="y">2024</span><div><strong>Arrivée de Me Inès Belkacem</strong><span>Création du pôle droit de l'entreprise.</span></div></li>
-          </ol>
-        </div>
-        <div class="etude-photo">
-          <img src="images/redaction.jpg" alt="Main tenant un stylo-plume au-dessus d'un document à signer" width="1600" height="1068" loading="lazy">
-          <div class="facts" style="grid-template-columns:1fr 1fr">
-            <div class="fact"><b>1 870</b><span>actes reçus en 2025</span></div>
-            <div class="fact"><b>3</b><span>notaires et 14 collaborateurs</span></div>
-            <div class="fact"><b>48 h</b><span>pour une première réponse à votre demande</span></div>
-            <div class="fact"><b>95 ans</b><span>de présence à Blois</span></div>
-          </div>
-        </div>
+  <section class="section section-grey">
+    <div class="container">
+      <div class="section-title">
+        <h2>Nos domaines d'intervention</h2>
+        <p>Un notaire et un clerc dédiés suivent votre dossier du premier rendez-vous jusqu'à la remise de votre copie authentique.</p>
+      </div>
+      <div class="services">
+        <a class="service" href="expertises.html#immobilier"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><h3>Immobilier</h3><p>Achat, vente, compromis, prêt, copropriété et vente en l'état futur d'achèvement.</p></a>
+        <a class="service" href="expertises.html#famille"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="13" r="5"/><circle cx="15" cy="13" r="5"/><path d="M9 4l1.5 2.5M15 4l-1.5 2.5"/></svg><h3>Famille</h3><p>Contrat de mariage, PACS, changement de régime, divorce et protection du conjoint.</p></a>
+        <a class="service" href="expertises.html#successions"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h7"/></svg><h3>Successions</h3><p>Ouverture de la succession, déclaration fiscale, attestation immobilière et partage.</p></a>
+        <a class="service" href="expertises.html#patrimoine"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="9" width="18" height="12"/><path d="M3 13h18M12 9v12"/><path d="M12 9C10 5 6 5 6 7.5S12 9 12 9s6-1 6-1.5S14 5 12 9z"/></svg><h3>Donations et patrimoine</h3><p>Donation, donation-partage, testament, démembrement et SCI familiale.</p></a>
+        <a class="service" href="expertises.html#entreprise"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="1"/><path d="M9 7V4h6v3M3 13h18"/></svg><h3>Entreprise</h3><p>Statuts de société, cession de fonds de commerce ou de parts, bail commercial.</p></a>
+        <a class="service" href="expertises.html#rural"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18"/><path d="M12 20V9"/><path d="M12 13c-3 0-5-2-5-5 3 0 5 2 5 5zM12 11c3 0 5-2 5-5-3 0-5 2-5 5z"/></svg><h3>Droit rural</h3><p>Bail rural, transmission d'exploitation, vente de terres et groupements fonciers.</p></a>
       </div>
     </div>
   </section>
 
-  <section class="band band--slate" id="expertises">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Nos expertises</p>
-        <h2>Un interlocuteur pour chaque étape de votre vie.</h2>
-        <p class="lead">Chaque dossier est suivi par un notaire et un clerc dédiés, du premier rendez-vous à la remise de votre copie authentique.</p>
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Nos biens à vendre</h2>
+        <p>L'office négocie directement les biens de ses clients : un seul interlocuteur, de la visite jusqu'à l'acte de vente.</p>
       </div>
-      <div class="domains">
-        <article class="domain" id="immobilier">
-          <span class="num">Immobilier</span>
-          <h3>Acheter, vendre, construire</h3>
-          <p>Nous sécurisons la transaction et vérifions la situation juridique et urbanistique du bien.</p>
-          <ul><li>Avant-contrat et acte de vente</li><li>Vente en l'état futur d'achèvement</li><li>Prêt immobilier et garanties</li><li>Copropriété, servitudes, division</li></ul>
-        </article>
-        <article class="domain" id="famille">
-          <span class="num">Famille</span>
-          <h3>Couple et enfants</h3>
-          <p>Choisir un régime adapté, protéger son conjoint, organiser une séparation sereinement.</p>
-          <ul><li>Contrat de mariage, changement de régime</li><li>PACS notarié</li><li>Divorce par consentement mutuel</li><li>Adoption, mandat de protection future</li></ul>
-        </article>
-        <article class="domain" id="successions">
-          <span class="num">Successions</span>
-          <h3>Régler une succession</h3>
-          <p>Nous identifions les héritiers, établissons l'actif et le passif et préparons la déclaration fiscale.</p>
-          <ul><li>Acte de notoriété, attestation immobilière</li><li>Déclaration de succession</li><li>Partage amiable</li><li>Recherche de testament (FCDDV)</li></ul>
-        </article>
-        <article class="domain" id="patrimoine">
-          <span class="num">Patrimoine</span>
-          <h3>Transmettre et anticiper</h3>
-          <p>Donner de son vivant et réduire les droits dans le respect de l'équilibre familial.</p>
-          <ul><li>Donation simple, donation-partage</li><li>Testament authentique</li><li>Démembrement de propriété</li><li>Société civile immobilière familiale</li></ul>
-        </article>
-        <article class="domain" id="entreprise">
-          <span class="num">Entreprise &amp; rural</span>
-          <h3>Entreprendre</h3>
-          <p>Statuts, cessions, baux et transmission d'exploitations agricoles et viticoles.</p>
-          <ul><li>Constitution de sociétés</li><li>Cession de fonds de commerce, de parts</li><li>Bail commercial, bail rural</li><li>Transmission d'exploitation, GFA</li></ul>
-        </article>
-        <article class="domain domain--cta">
-          <span class="num">Premier rendez-vous</span>
-          <h3>Une question avant de vous lancer ?</h3>
-          <p>Un premier échange de 30 minutes permet de cadrer votre projet et d'estimer son coût. Les honoraires des actes sont fixés par l'État et identiques chez tous les notaires.</p>
-          <p><a class="btn btn--brass" href="#rendez-vous">Prendre rendez-vous</a></p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="equipe">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">L'équipe</p>
-        <h2>Vos notaires.</h2>
-        <p class="lead">Trois notaires aux spécialités complémentaires, entourés de clercs, d'une négociatrice et d'une comptable taxatrice.</p>
-      </div>
-      <div class="team">
-        <article class="person">
-          <div class="portrait" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="var(--brass)" stroke-width="1"/><text x="60" y="74" text-anchor="middle" font-family="Cormorant Garamond, Garamond, serif" font-size="44" font-weight="600" fill="var(--ink)">CA</text></svg>
-          </div>
-          <div class="person-body">
-            <span class="role">Notaire associée</span>
-            <h3>Me Claire Ardant</h3>
-            <p>Diplômée notaire en 2009, elle a rejoint l'office familial en 2011. Elle suit les dossiers de famille, de successions et de transmission de patrimoine.</p>
-            <div class="tags"><span class="tag">Successions</span><span class="tag">Donations</span><span class="tag">Régimes matrimoniaux</span></div>
-          </div>
-        </article>
-        <article class="person">
-          <div class="portrait" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="var(--brass)" stroke-width="1"/><text x="60" y="74" text-anchor="middle" font-family="Cormorant Garamond, Garamond, serif" font-size="44" font-weight="600" fill="var(--ink)">JM</text></svg>
-          </div>
-          <div class="person-body">
-            <span class="role">Notaire associé</span>
-            <h3>Me Julien Morvan</h3>
-            <p>Ancien notaire assistant à Orléans, associé depuis 2017. Il dirige le pôle immobilier, l'urbanisme et le droit rural.</p>
-            <div class="tags"><span class="tag">Ventes</span><span class="tag">Copropriété</span><span class="tag">Droit rural</span></div>
-          </div>
-        </article>
-        <article class="person">
-          <div class="portrait" aria-hidden="true">
-            <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="56" fill="none" stroke="var(--brass)" stroke-width="1"/><text x="60" y="74" text-anchor="middle" font-family="Cormorant Garamond, Garamond, serif" font-size="44" font-weight="600" fill="var(--ink)">IB</text></svg>
-          </div>
-          <div class="person-body">
-            <span class="role">Notaire salariée</span>
-            <h3>Me Inès Belkacem</h3>
-            <p>Titulaire d'un master en droit des affaires, elle a créé en 2024 le pôle entreprise : sociétés, baux commerciaux et cessions.</p>
-            <div class="tags"><span class="tag">Sociétés</span><span class="tag">Baux commerciaux</span><span class="tag">SCI</span></div>
-          </div>
-        </article>
-      </div>
-      <div class="staff">
-        <div><h4>Pôle immobilier</h4><p>Mathilde Roussel, Thomas Vidal, Léa Chauvin, clercs</p></div>
-        <div><h4>Pôle famille</h4><p>Hélène Marchais, Bastien Royer, clercs</p></div>
-        <div><h4>Négociation</h4><p>Sophie Guérin, négociatrice immobilière</p></div>
-        <div><h4>Comptabilité</h4><p>Nadia Fontaine, comptable taxatrice</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="loire" aria-label="Le Val de Loire">
-    <img src="images/loire.jpg" alt="Le château de Chambord vu depuis le Cosson" width="1600" height="1067" loading="lazy">
-    <div class="wrap">
-      <p>Du Blésois à la Sologne, nous connaissons les biens, les terres et les familles que nous conseillons.</p>
-      <small>Château de Chambord, à 16 km de l'étude</small>
-    </div>
-  </section>
-
-  <section class="band band--paper" id="annonces">
-    <div class="wrap">
-      <div class="ann-head">
-        <div class="sec-head">
-          <p class="eyebrow">Négociation immobilière</p>
-          <h2>Nos biens à vendre.</h2>
-          <p class="lead">L'étude vend directement les biens de ses clients. Vous traitez avec un seul interlocuteur, de la visite à l'acte authentique.</p>
-        </div>
-        <div class="filters" role="group" aria-label="Filtrer les annonces">
-          <button type="button" aria-pressed="true" data-f="all">Tous <span class="mono">(5)</span></button>
-          <button type="button" aria-pressed="false" data-f="maison">Maisons <span class="mono">(3)</span></button>
-          <button type="button" aria-pressed="false" data-f="appartement">Appartements <span class="mono">(2)</span></button>
-        </div>
-      </div>
-      <div class="listings" id="listings">
-        <article class="listing" data-type="maison">
-          <div class="listing-img"><img src="images/maison-1.jpg" alt="Façade en pierre aux volets bleus et bougainvillier" width="1600" height="2400" loading="lazy"><span class="badge">Exclusivité</span></div>
+      <div class="listings">
+        <article class="listing" data-type="maison" data-price="389000" data-date="2026-11-18">
+          <a class="listing-photo" href="bien-maison-blois-vienne.html" tabindex="-1" aria-hidden="true">
+            <img src="images/maison-1.jpg" alt="" width="1200" height="1800" loading="lazy">
+            <span class="listing-tag">Exclusivité</span>
+          </a>
           <div class="listing-body">
-            <span class="loc">Blois · Quartier Vienne</span>
-            <h3>Maison de ville en pierre, jardin clos</h3>
-            <div class="specs"><span>6 pièces</span><span>148 m²</span><span>Terrain 220 m²</span><span>4 chambres</span></div>
-            <div class="price-row">
-              <div class="price">389 000 €<small>Honoraires inclus : 4,99 % TTC à la charge de l'acquéreur (370 500 € hors honoraires)</small></div>
-              <div class="dpe" aria-label="Classe énergie D"><i class="A">A</i><i class="B">B</i><i class="C">C</i><i class="D on">D</i><i class="E">E</i><i class="F">F</i><i class="G">G</i></div>
+            <span class="listing-city">Blois, quartier Vienne</span>
+            <h3><a href="bien-maison-blois-vienne.html">Maison de ville en pierre avec jardin clos</a></h3>
+            <p class="listing-specs">6 pièces · 148 m² · 4 chambres · terrain 220 m²</p>
+            <div class="listing-price">389 000 €</div>
+            <p class="listing-fees">Honoraires 4,99 % TTC à la charge de l'acquéreur, soit 370 500 € hors honoraires</p>
+            <div class="listing-foot">
+              <span class="dpe">DPE <b class="dpe-d">D</b></span>
+              <span>Réf. 41012-MV-0217</span>
             </div>
-            <span class="ref">Réf. 41012-MV-0217</span>
           </div>
         </article>
-        <article class="listing" data-type="appartement">
-          <div class="listing-img"><img src="images/appart-1.jpg" alt="Grand séjour lumineux avec parquet en chêne et fauteuils anciens" width="1600" height="2400" loading="lazy"></div>
+        <article class="listing" data-type="appartement" data-price="212000" data-date="2026-11-02">
+          <a class="listing-photo" href="bien-appartement-blois-centre.html" tabindex="-1" aria-hidden="true">
+            <img src="images/appart-1.jpg" alt="" width="1200" height="1800" loading="lazy">
+            
+          </a>
           <div class="listing-body">
-            <span class="loc">Blois · Centre historique</span>
-            <h3>Appartement 4 pièces, parquet chêne</h3>
-            <div class="specs"><span>4 pièces</span><span>96 m²</span><span>2e étage</span><span>Cave</span></div>
-            <div class="price-row">
-              <div class="price" >212 000 €<small>Honoraires inclus : 5,47 % TTC à la charge de l'acquéreur (201 000 € hors honoraires)</small></div>
-              <div class="dpe" aria-label="Classe énergie C"><i class="A">A</i><i class="B">B</i><i class="C on">C</i><i class="D">D</i><i class="E">E</i><i class="F">F</i><i class="G">G</i></div>
+            <span class="listing-city">Blois, centre historique</span>
+            <h3><a href="bien-appartement-blois-centre.html">Appartement 4 pièces, parquet chêne</a></h3>
+            <p class="listing-specs">4 pièces · 96 m² · 2e étage · cave</p>
+            <div class="listing-price">212 000 €</div>
+            <p class="listing-fees">Honoraires 5,47 % TTC à la charge de l'acquéreur, soit 201 000 € hors honoraires. Copropriété de 12 lots.</p>
+            <div class="listing-foot">
+              <span class="dpe">DPE <b class="dpe-c">C</b></span>
+              <span>Réf. 41012-AP-0198</span>
             </div>
-            <span class="ref">Réf. 41012-AP-0198 · Copropriété de 12 lots</span>
           </div>
         </article>
-        <article class="listing" data-type="maison">
-          <div class="listing-img"><img src="images/maison-2.jpg" alt="Longère en pierre aux tuiles rouges au bord d'une route de campagne" width="1600" height="1063" loading="lazy"><span class="badge badge--live">Vente interactive</span></div>
+        <article class="listing" data-type="maison" data-price="168000" data-date="2026-12-01">
+          <a class="listing-photo" href="bien-longere-mont-pres-chambord.html" tabindex="-1" aria-hidden="true">
+            <img src="images/maison-2.jpg" alt="" width="1600" height="1063" loading="lazy">
+            <span class="listing-tag">Vente interactive</span>
+          </a>
           <div class="listing-body">
-            <span class="loc">Mont-près-Chambord</span>
-            <h3>Longère à rénover sur 2 400 m²</h3>
-            <div class="specs"><span>4 pièces</span><span>120 m²</span><span>Grange attenante</span></div>
-            <div class="price-row">
-              <div class="price">168 000 €<small>Première offre possible. Offres en ligne du 8 au 10 décembre 2026.</small></div>
-              <div class="dpe" aria-label="Classe énergie F"><i class="A">A</i><i class="B">B</i><i class="C">C</i><i class="D">D</i><i class="E">E</i><i class="F on">F</i><i class="G">G</i></div>
+            <span class="listing-city">Mont-près-Chambord</span>
+            <h3><a href="bien-longere-mont-pres-chambord.html">Longère à rénover sur 2 400 m²</a></h3>
+            <p class="listing-specs">4 pièces · 120 m² · grange attenante</p>
+            <div class="listing-price">168 000 €</div>
+            <p class="listing-fees">Première offre possible à 168 000 €. Offres en ligne du 14 au 16 janvier 2027.</p>
+            <div class="listing-foot">
+              <span class="dpe">DPE <b class="dpe-f">F</b></span>
+              <span>Réf. 41012-MV-0224</span>
             </div>
-            <span class="ref">Réf. 41012-MV-0224</span>
-          </div>
-        </article>
-        <article class="listing" data-type="appartement">
-          <div class="listing-img"><img src="images/appart-2.jpg" alt="Salon avec parquet en point de Hongrie, buffet en bois et fauteuil" width="1600" height="2400" loading="lazy"></div>
-          <div class="listing-body">
-            <span class="loc">Blois · Quartier de la gare</span>
-            <h3>Trois pièces lumineux, point de Hongrie</h3>
-            <div class="specs"><span>3 pièces</span><span>68 m²</span><span>Balcon</span><span>Ascenseur</span></div>
-            <div class="price-row">
-              <div class="price">149 500 €<small>Honoraires inclus : 5,64 % TTC à la charge de l'acquéreur (141 500 € hors honoraires)</small></div>
-              <div class="dpe" aria-label="Classe énergie D"><i class="A">A</i><i class="B">B</i><i class="C">C</i><i class="D on">D</i><i class="E">E</i><i class="F">F</i><i class="G">G</i></div>
-            </div>
-            <span class="ref">Réf. 41012-AP-0221 · Copropriété de 24 lots</span>
-          </div>
-        </article>
-        <article class="listing" data-type="maison">
-          <div class="listing-img"><img src="images/maison-3.jpg" alt="Toiture en ardoise avec trois lucarnes et cheminée en pierre" width="1600" height="1017" loading="lazy"><span class="badge">Nouveauté</span></div>
-          <div class="listing-body">
-            <span class="loc">Veuzain-sur-Loire</span>
-            <h3>Maison de bourg, toiture en ardoise</h3>
-            <div class="specs"><span>5 pièces</span><span>132 m²</span><span>Terrain 610 m²</span><span>Garage</span></div>
-            <div class="price-row">
-              <div class="price">254 000 €<small>Honoraires inclus : 5,39 % TTC à la charge de l'acquéreur (241 000 € hors honoraires)</small></div>
-              <div class="dpe" aria-label="Classe énergie E"><i class="A">A</i><i class="B">B</i><i class="C">C</i><i class="D">D</i><i class="E on">E</i><i class="F">F</i><i class="G">G</i></div>
-            </div>
-            <span class="ref">Réf. 41012-MV-0229</span>
           </div>
         </article>
       </div>
-      <p class="ann-note">Contact négociation : Sophie Guérin, <span class="mono">02 61 91 41 26</span>. Les informations sur les risques auxquels ces biens sont exposés sont disponibles sur le site Géorisques. Barème d'honoraires de négociation disponible à l'étude.</p>
+      <p style="text-align:center;margin-top:34px"><a class="btn btn-outline" href="annonces.html">Voir toutes les annonces</a></p>
     </div>
   </section>
 
-  <section class="band" id="simulateur">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Simulateur</p>
-        <h2>Combien coûtent les « frais de notaire » ?</h2>
-        <p class="lead">Près de 80 % de ces frais sont des taxes reversées à l'État et aux collectivités. Estimez le montant pour votre achat.</p>
+  <section class="cta-band">
+    <div class="container">
+      <div>
+        <h2>Combien coûtent les frais de notaire ?</h2>
+        <p>Estimez en quelques secondes les frais liés à l'achat d'un bien ancien ou neuf.</p>
       </div>
-      <div class="sim">
-        <form class="sim-form" id="simForm" onsubmit="return false">
-          <div class="field">
-            <label for="simPrice">Prix d'achat du bien</label>
-            <div class="money"><input class="input" id="simPrice" inputmode="numeric" value="250 000" autocomplete="off"></div>
-            <input type="range" id="simRange" min="30000" max="1000000" step="5000" value="250000" aria-label="Ajuster le prix d'achat">
-          </div>
-          <fieldset class="field">
-            <legend>Type de bien</legend>
-            <div class="seg">
-              <label><input type="radio" name="simType" id="simOld" value="ancien" checked><span>Ancien</span></label>
-              <label><input type="radio" name="simType" id="simNew" value="neuf"><span>Neuf (moins de 5 ans)</span></label>
-            </div>
-          </fieldset>
-          <fieldset class="field" id="primoField">
-            <legend>Êtes-vous primo-accédant ?</legend>
-            <div class="seg">
-              <label><input type="radio" name="simPrimo" id="simPrimoNo" value="non" checked><span>Non</span></label>
-              <label><input type="radio" name="simPrimo" id="simPrimoYes" value="oui"><span>Oui, premier achat</span></label>
-            </div>
-            <span class="hint">Le Loir-et-Cher applique le taux départemental majoré de 5 %. Les primo-accédants en sont exonérés et restent à 4,5 %.</span>
-          </fieldset>
-          <div class="field">
-            <label for="simFurn">Mobilier compris dans le prix <span class="hint">(facultatif)</span></label>
-            <div class="money"><input class="input" id="simFurn" inputmode="numeric" value="0" autocomplete="off"></div>
-            <span class="hint">Cuisine équipée, meubles : leur valeur n'est pas soumise aux droits de mutation.</span>
-          </div>
-        </form>
-        <div class="sim-out" aria-live="polite">
-          <span class="total-label">Frais d'acquisition estimés</span>
-          <div class="total" id="simTotal">–</div>
-          <span class="total-pct" id="simPct"></span>
-          <div class="stack" aria-hidden="true"><span class="s1" id="b1"></span><span class="s2" id="b2"></span><span class="s3" id="b3"></span><span class="s4" id="b4"></span></div>
-          <ul class="lines">
-            <li><i class="s1"></i><div>Droits de mutation<small id="l1s">Département, commune et État</small></div><span class="mono" id="l1">–</span></li>
-            <li><i class="s2"></i><div>Émoluments du notaire<small>Barème réglementé, TVA 20 % incluse</small></div><span class="mono" id="l2">–</span></li>
-            <li><i class="s3"></i><div>Débours et formalités<small>Cadastre, urbanisme, état hypothécaire (forfait)</small></div><span class="mono" id="l3">–</span></li>
-            <li><i class="s4"></i><div>Contribution de sécurité immobilière<small>0,10 % du prix, minimum 15 €</small></div><span class="mono" id="l4">–</span></li>
-          </ul>
-          <p class="sim-note">Estimation indicative hors frais liés au prêt (hypothèque ou caution). Votre notaire vous remettra un décompte précis avant la signature.</p>
-        </div>
-      </div>
+      <a class="btn btn-light" href="frais.html">Accéder au simulateur</a>
     </div>
   </section>
 
-  <section class="band band--slate" id="rendez-vous">
-    <div class="wrap">
-      <div class="rdv">
-        <div class="rdv-aside">
-          <p class="eyebrow">Rendez-vous</p>
-          <h2>Préparons votre dossier.</h2>
-          <p class="lead">Indiquez l'objet de votre demande. Un clerc vous rappelle sous 48 heures ouvrées pour fixer un créneau, à l'étude ou en visioconférence.</p>
-          <img src="images/rendez-vous.jpg" alt="Deux personnes relisant des documents autour d'une table" width="1600" height="1067" loading="lazy">
-          <ul class="checklist">
-            <li><span><b>Pièce d'identité</b> en cours de validité de chaque partie</span></li>
-            <li><span><b>Livret de famille</b> et contrat de mariage ou de PACS</span></li>
-            <li><span><b>Titre de propriété</b> et diagnostics, si vous vendez</span></li>
-          </ul>
-        </div>
-        <form class="form" id="rdvForm" novalidate>
-          <div class="field"><label for="fPrenom">Prénom</label><input class="input" id="fPrenom" name="prenom" autocomplete="given-name" required><span class="err-msg" id="ePrenom"></span></div>
-          <div class="field"><label for="fNom">Nom</label><input class="input" id="fNom" name="nom" autocomplete="family-name" required><span class="err-msg" id="eNom"></span></div>
-          <div class="field"><label for="fEmail">Adresse e-mail</label><input class="input" id="fEmail" name="email" type="email" autocomplete="email" required><span class="err-msg" id="eEmail"></span></div>
-          <div class="field"><label for="fTel">Téléphone</label><input class="input" id="fTel" name="tel" type="tel" autocomplete="tel" required><span class="err-msg" id="eTel"></span></div>
-          <div class="field"><label for="fMotif">Objet du rendez-vous</label>
-            <select class="input" id="fMotif" name="motif" required>
-              <option value="">Choisir…</option>
-              <option>Achat immobilier</option><option>Vente immobilière</option><option>Succession</option>
-              <option>Donation, testament</option><option>Mariage, PACS</option><option>Divorce, séparation</option>
-              <option>Création ou cession d'entreprise</option><option>Estimation d'un bien</option><option>Autre demande</option>
-            </select><span class="err-msg" id="eMotif"></span></div>
-          <div class="field"><label for="fNotaire">Notaire souhaité</label>
-            <select class="input" id="fNotaire" name="notaire">
-              <option>Pas de préférence</option><option>Me Claire Ardant</option><option>Me Julien Morvan</option><option>Me Inès Belkacem</option>
-            </select></div>
-          <div class="field full"><label for="fMsg">Votre message <span class="hint">(facultatif)</span></label><textarea class="input" id="fMsg" name="message" placeholder="Ex. : nous avons signé un compromis le 4 novembre et souhaitons fixer la date de la vente."></textarea></div>
-          <label class="check full" for="fRgpd"><input type="checkbox" id="fRgpd" required><span>J'accepte que mes données soient utilisées par l'étude pour traiter ma demande. Elles ne sont jamais cédées à des tiers. <span class="err-msg" id="eRgpd"></span></span></label>
-          <div class="full"><button class="btn btn--brass" type="submit">Envoyer ma demande</button></div>
-          <div class="form-done" id="formDone" hidden role="status"><strong>Demande enregistrée</strong>Merci. Dans cette version de démonstration, aucune donnée n'est transmise.</div>
-        </form>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--paper" id="actualites">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Actualités</p>
-        <h2>Ce qui change pour vous.</h2>
-      </div>
+  <section class="section section-grey">
+    <div class="container">
+      <div class="section-title"><h2>Actualités</h2></div>
       <div class="news">
-        <article class="post">
-          <time datetime="2026-11-04">4 novembre 2026 · <span class="cat">Donation</span></time>
-          <h3>Don familial de 100 000 € pour un logement : plus que quelques semaines</h3>
-          <p>Jusqu'au 31 décembre 2026, une somme d'argent donnée à un enfant, un petit-enfant ou, à défaut, un neveu ou une nièce peut être exonérée de droits jusqu'à 100 000 € par donateur, si elle finance l'achat d'un logement neuf ou des travaux de rénovation énergétique.</p>
-          <details><summary>Les conditions</summary><p>Le bénéficiaire dispose de six mois pour affecter les fonds, et le logement doit être sa résidence principale pendant au moins cinq ans, ou être loué nu à ce titre. Le plafond par bénéficiaire est de 300 000 €. Prenez rendez-vous rapidement pour signer avant la fin de l'année.</p></details>
+        <article class="news-item">
+          <p class="news-date">4 novembre 2026</p>
+          <h3>Don familial de 100 000 € pour un logement : fin du dispositif au 31 décembre</h3>
+          <p>Une somme donnée pour financer l'achat d'un logement neuf ou des travaux de rénovation énergétique peut encore être exonérée de droits.</p>
+          <a class="more" href="actualites.html#don-familial">Lire l'article</a>
         </article>
-        <article class="post">
-          <time datetime="2026-10-15">15 octobre 2026 · <span class="cat">Immobilier</span></time>
+        <article class="news-item">
+          <p class="news-date">15 octobre 2026</p>
           <h3>Primo-accédants : pas de hausse des droits de mutation</h3>
-          <p>Le département a relevé son taux à 5 %, mais les acheteurs d'une première résidence principale conservent le taux de 4,5 %.</p>
-          <details><summary>En savoir plus</summary><p>L'acquéreur ne doit pas avoir été propriétaire de sa résidence principale au cours des deux années précédentes. Une attestation est jointe à l'acte. Notre simulateur intègre cette exonération.</p></details>
+          <p>Le département applique un taux de 5 %, mais les acheteurs d'une première résidence principale restent à 4,5 %.</p>
+          <a class="more" href="actualites.html#primo-accedants">Lire l'article</a>
         </article>
-        <article class="post">
-          <time datetime="2026-09-22">22 septembre 2026 · <span class="cat">Signature</span></time>
-          <h3>Signer sans se déplacer : l'acte électronique à distance</h3>
-          <p>Pour un acheteur expatrié ou des héritiers dispersés, la signature en visioconférence évite procurations et voyages.</p>
-          <details><summary>Comment ça marche</summary><p>Chaque partie se connecte depuis chez elle, son identité est vérifiée, le notaire lit l'acte à l'écran puis chacun signe sur une tablette ou par un procédé sécurisé. L'acte a la même valeur qu'une signature à l'étude.</p></details>
+        <article class="news-item">
+          <p class="news-date">22 septembre 2026</p>
+          <h3>Signer un acte à distance, comment ça se passe ?</h3>
+          <p>La signature électronique en visioconférence évite procurations et déplacements, avec la même valeur juridique.</p>
+          <a class="more" href="actualites.html#signature-distance">Lire l'article</a>
         </article>
       </div>
     </div>
   </section>
+  </main>
 
-  <section class="band" id="honoraires">
-    <div class="wrap fees">
-      <div class="sec-head" style="margin-bottom:0">
-        <p class="eyebrow">Honoraires</p>
-        <h2>Des tarifs fixés par l'État.</h2>
-        <p class="lead">Pour la plupart des actes, la rémunération du notaire est un émolument réglementé, identique dans toutes les études de France. Pour les prestations de conseil hors barème, nos honoraires sont convenus à l'avance par écrit.</p>
-        <p class="lead">Une remise de 20 % sur l'émolument proportionnel peut s'appliquer à la tranche d'un prix supérieure à 100 000 €.</p>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <caption class="eyebrow" style="text-align:left;margin-bottom:12px">Émolument de vente, par tranche de prix (HT)</caption>
-          <thead><tr><th>Tranche du prix</th><th style="text-align:right">Taux</th></tr></thead>
-          <tbody>
-            <tr><td>De 0 à 6 500 €</td><td class="mono">3,870 %</td></tr>
-            <tr><td>De 6 500 à 17 000 €</td><td class="mono">1,596 %</td></tr>
-            <tr><td>De 17 000 à 60 000 €</td><td class="mono">1,064 %</td></tr>
-            <tr><td>Au-delà de 60 000 €</td><td class="mono">0,799 %</td></tr>
-          </tbody>
-        </table>
-        <table style="margin-top:28px">
-          <caption class="eyebrow" style="text-align:left;margin-bottom:12px">Quelques émoluments fixes (ordre de grandeur, TTC)</caption>
-          <tbody>
-            <tr><td>Contrat de mariage simple</td><td class="mono">≈ 230 €</td></tr>
-            <tr><td>PACS notarié</td><td class="mono">≈ 125 €</td></tr>
-            <tr><td>Testament authentique</td><td class="mono">≈ 140 €</td></tr>
-            <tr><td>Acte de notoriété</td><td class="mono">≈ 70 €</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section class="band band--paper" id="contact">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Contact et accès</p>
-        <h2>Nous trouver.</h2>
-      </div>
-      <div class="contact">
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
         <div>
-          <h3>Étude Ardant &amp; Morvan</h3>
-          <address>11, rue des Écritoires<br>41000 Blois<br>
-            Tél. <a href="tel:+33261914120">02 61 91 41 20</a><br>
-            <a href="mailto:contact@ardant-morvan-notaires.fr">contact@ardant-morvan-notaires.fr</a></address>
-          <p style="margin-top:16px;font-size:.9rem;color:var(--ink-soft)">Parking public du Château à 200 m. Bus lignes A et 3, arrêt « Écritoires ». Accès de plain-pied pour les personnes à mobilité réduite.</p>
+          <h4>Office notarial Ardant &amp; Morvan</h4>
+          <p>SELARL titulaire d'un office notarial<br>11, rue des Écritoires<br>41000 Blois</p>
+          <p>Tél. 02 61 91 41 20</p>
         </div>
         <div>
-          <h3>Horaires</h3>
-          <table class="hours">
-            <tr><td>Lundi – jeudi</td><td>9 h – 12 h 30<br>14 h – 18 h</td></tr>
-            <tr><td>Vendredi</td><td>9 h – 12 h 30<br>14 h – 17 h</td></tr>
-            <tr><td>Samedi</td><td>Sur rendez-vous</td></tr>
-          </table>
-          <p style="margin-top:16px;font-size:.9rem;color:var(--ink-soft)">Signatures possibles en soirée sur rendez-vous, et à distance par visioconférence.</p>
+          <h4>L'office</h4>
+          <ul>
+            <li><a href="office.html">Présentation</a></li>
+            <li><a href="office.html#equipe">L'équipe</a></li>
+            <li><a href="frais.html#honoraires">Honoraires</a></li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="faq.html">Questions fréquentes</a></li>
+          </ul>
         </div>
-        <figure class="map" style="margin:0">
-          <svg viewBox="0 0 480 300" role="img" aria-label="Plan schématique : l'étude se situe rive droite, entre le château et la Loire">
-            <rect width="480" height="300" fill="var(--stone-2)"/>
-            <path d="M-10 236 C 90 210, 170 252, 260 226 S 420 196, 500 214 L500 300 L-10 300Z" fill="var(--slate)" opacity=".85"/>
-            <text x="380" y="262" font-family="IBM Plex Mono, monospace" font-size="11" letter-spacing="3" fill="var(--on-slate-soft)">LA LOIRE</text>
-            <path d="M228 226 L 236 300" stroke="var(--road)" stroke-width="10"/>
-            <text x="246" y="290" font-family="Manrope, sans-serif" font-size="10" fill="var(--on-slate-soft)">Pont Jacques-Gabriel</text>
-            <g stroke="var(--road)" stroke-linecap="round" fill="none">
-              <path d="M0 196 C 120 180, 300 200, 480 168" stroke-width="7"/>
-              <path d="M232 222 L 214 40" stroke-width="6"/>
-              <path d="M60 60 L 420 120" stroke-width="5"/>
-              <path d="M150 0 L 180 190" stroke-width="4"/>
-              <path d="M320 20 L 300 180" stroke-width="4"/>
-            </g>
-            <rect x="120" y="96" width="70" height="46" rx="3" fill="var(--line)"/>
-            <text x="155" y="124" text-anchor="middle" font-family="Manrope, sans-serif" font-size="10" fill="var(--ink-soft)">Château</text>
-            <g transform="translate(250 146)">
-              <circle r="22" fill="var(--brass)" opacity=".18"/>
-              <circle r="9" fill="var(--brass)"/>
-              <circle r="3.5" fill="var(--paper)"/>
-            </g>
-            <rect x="276" y="128" width="148" height="36" rx="3" fill="var(--paper)"/>
-            <text x="286" y="144" font-family="Manrope, sans-serif" font-size="11" font-weight="700" fill="var(--ink)">Étude Ardant &amp; Morvan</text>
-            <text x="286" y="157" font-family="Manrope, sans-serif" font-size="10" fill="var(--ink-soft)">11, rue des Écritoires</text>
-            <text x="20" y="188" font-family="Manrope, sans-serif" font-size="9" fill="var(--ink-soft)">Quai de la Saussaye</text>
-          </svg>
-          <figcaption>Plan schématique · rive droite, à 5 minutes à pied du château</figcaption>
-        </figure>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="expertises.html">Expertises</a></li>
+            <li><a href="annonces.html">Biens à vendre</a></li>
+            <li><a href="frais.html">Simulateur de frais</a></li>
+            <li><a href="contact.html#rendez-vous">Rendez-vous</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Horaires</h4>
+          <p>Lundi au jeudi : 9 h - 12 h 30, 14 h - 18 h<br>Vendredi : 9 h - 12 h 30, 14 h - 17 h<br>Samedi : sur rendez-vous</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Ardant &amp; Morvan, notaires associés. CRPCEN 41012.</span>
+        <span><a href="mentions-legales.html">Mentions légales</a> &nbsp;|&nbsp; Étude fictive réalisée dans le cadre d'un test technique</span>
       </div>
     </div>
-  </section>
-</main>
+  </footer>
 
-<footer>
-  <div class="wrap">
-    <div class="foot-grid">
-      <div>
-        <span class="brand-name">Ardant &amp; Morvan</span>
-        <span class="brand-sub">Notaires associés · Blois</span>
-        <p style="margin-top:16px;max-width:38ch">SELARL titulaire d'un office notarial, membre de la Chambre des notaires de Loir-et-Cher. CRPCEN <span class="mono">41012</span>.</p>
-      </div>
-      <div><h4>L'étude</h4><ul><li><a href="#etude">Histoire</a></li><li><a href="#equipe">Équipe</a></li><li><a href="#honoraires">Honoraires</a></li><li><a href="#actualites">Actualités</a></li></ul></div>
-      <div><h4>Services</h4><ul><li><a href="#expertises">Expertises</a></li><li><a href="#annonces">Annonces</a></li><li><a href="#simulateur">Frais d'acquisition</a></li><li><a href="#rendez-vous">Rendez-vous</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li>11, rue des Écritoires, 41000 Blois</li><li><a href="tel:+33261914120">02 61 91 41 20</a></li><li><a href="#contact">Plan d'accès</a></li></ul></div>
-    </div>
-    <div class="foot-legal">
-      <span>© <span id="year">2026</span> SELARL Ardant &amp; Morvan · <button class="linkbtn" type="button" id="openLegal">Mentions légales et données personnelles</button></span>
-      <span class="fiction">Étude fictive réalisée pour un test technique. Noms, adresse, numéros et annonces sont inventés. Photographies : Unsplash.</span>
-    </div>
-  </div>
-</footer>
+  <a class="back-to-top" href="#contenu" aria-label="Revenir en haut de la page">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+  </a>
 
-<dialog id="legal" aria-labelledby="legalTitle">
-  <div class="dlg">
-    <button class="btn btn--ghost dlg-close" type="button" id="closeLegal">Fermer</button>
-    <h2 id="legalTitle">Mentions légales</h2>
-    <h3>Éditeur du site</h3>
-    <p>SELARL Ardant &amp; Morvan, société d'exercice libéral à responsabilité limitée titulaire d'un office notarial, 11, rue des Écritoires, 41000 Blois. Téléphone : 02 61 91 41 20. Directeur de la publication : Me Julien Morvan.</p>
-    <h3>Profession réglementée</h3>
-    <p>Notaires, officiers publics et ministériels. Titre délivré en France. Les notaires sont soumis au règlement national du notariat et à l'autorité de la Chambre des notaires de Loir-et-Cher. En cas de litige, vous pouvez saisir gratuitement le Médiateur du notariat.</p>
-    <h3>Données personnelles</h3>
-    <p>Les informations recueillies par le formulaire de rendez-vous sont traitées par l'étude pour répondre à votre demande, sur la base de votre consentement. Elles sont conservées trois ans à compter du dernier contact. Vous pouvez exercer vos droits d'accès, de rectification et d'effacement en écrivant à l'étude.</p>
-    <h3>Crédits</h3>
-    <p>Photographies issues d'Unsplash (licence Unsplash). Ce site est une simulation : l'étude, ses notaires, ses coordonnées et ses annonces n'existent pas.</p>
-  </div>
-</dialog>
-
-<script>
-(function(){
-  // Menu mobile
-  const btn=document.getElementById('menuBtn'), nav=document.getElementById('nav');
-  btn.addEventListener('click',()=>{const o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);btn.setAttribute('aria-label',o?'Fermer le menu':'Ouvrir le menu');});
-  nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}});
-
-  // Lien actif selon la section visible
-  const links=[...nav.querySelectorAll('a')];
-  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
-  if('IntersectionObserver' in window){
-    const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){links.forEach(l=>l.classList.toggle('is-active',l.getAttribute('href')==='#'+en.target.id));}})},{rootMargin:'-45% 0px -50% 0px'});
-    secs.forEach(s=>io.observe(s));
-  }
-
-  // Filtres annonces
-  const fbtns=document.querySelectorAll('.filters button');
-  fbtns.forEach(b=>b.addEventListener('click',()=>{
-    fbtns.forEach(x=>x.setAttribute('aria-pressed',x===b));
-    const f=b.dataset.f;
-    document.querySelectorAll('#listings .listing').forEach(c=>{c.hidden=!(f==='all'||c.dataset.type===f);});
-  }));
-
-  // Simulateur de frais d'acquisition
-  const eur=n=>Math.round(n).toLocaleString('fr-FR')+' €';
-  const parse=v=>{const n=parseInt(String(v).replace(/[^\d]/g,''),10);return isNaN(n)?0:n;};
-  const P=document.getElementById('simPrice'),R=document.getElementById('simRange'),F=document.getElementById('simFurn');
-  function emol(p){
-    const t=[[6500,.0387],[17000,.01596],[60000,.01064],[Infinity,.00799]];let prev=0,s=0;
-    for(const [cap,r] of t){if(p>prev){s+=(Math.min(p,cap)-prev)*r;}prev=cap;}
-    // remise de 20 % sur la tranche au-delà de 100 000 € (pratiquée par l'étude)
-    if(p>100000) s-= (p-100000)*.00799*.20;
-    return Math.max(s,90)*1.2;
-  }
-  function calc(){
-    const price=parse(P.value), furn=Math.min(parse(F.value),price*.2);
-    const neuf=document.getElementById('simNew').checked;
-    const primo=document.getElementById('simPrimoYes').checked;
-    document.getElementById('primoField').hidden=neuf;
-    const base=price-furn;
-    let dmto, label;
-    if(neuf){dmto=base*0.00715;label='Taxe de publicité foncière réduite : 0,715 %';}
-    else{const dep=primo?4.5:5.0;const rate=dep+1.2+dep*0.0237;dmto=base*rate/100;label='Taux global : '+rate.toLocaleString('fr-FR',{maximumFractionDigits:3})+' % (département '+dep.toLocaleString('fr-FR')+' %)';}
-    const em=emol(price), deb=price>0?1200:0, csi=price>0?Math.max(price*.001,15):0;
-    const tot=dmto+em+deb+csi;
-    document.getElementById('simTotal').textContent=price?eur(tot):'–';
-    document.getElementById('simPct').textContent=price?('soit '+(tot/price*100).toLocaleString('fr-FR',{maximumFractionDigits:1})+' % du prix · budget total '+eur(price+tot)):'Saisissez un prix';
-    [['l1',dmto],['l2',em],['l3',deb],['l4',csi]].forEach(([id,v])=>document.getElementById(id).textContent=price?eur(v):'–');
-    document.getElementById('l1s').textContent=label;
-    [['b1',dmto],['b2',em],['b3',deb],['b4',csi]].forEach(([id,v])=>document.getElementById(id).style.width=(tot?v/tot*100:0)+'%');
-  }
-  function fmt(el){const n=parse(el.value);el.value=n?n.toLocaleString('fr-FR'):'0';}
-  P.addEventListener('input',()=>{R.value=parse(P.value);calc();});
-  P.addEventListener('blur',()=>fmt(P));
-  R.addEventListener('input',()=>{P.value=parse(R.value).toLocaleString('fr-FR');calc();});
-  F.addEventListener('input',calc);F.addEventListener('blur',()=>fmt(F));
-  document.querySelectorAll('input[name=simType],input[name=simPrimo]').forEach(i=>i.addEventListener('change',calc));
-  calc();
-
-  // Formulaire de rendez-vous
-  const form=document.getElementById('rdvForm');
-  const rules={fPrenom:[v=>v.trim().length>0,'Indiquez votre prénom.'],fNom:[v=>v.trim().length>0,'Indiquez votre nom.'],
-    fEmail:[v=>/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()),'Saisissez une adresse e-mail valide, par exemple nom@domaine.fr.'],
-    fTel:[v=>v.replace(/[^\d]/g,'').length>=10,'Saisissez un numéro à 10 chiffres.'],
-    fMotif:[v=>v!=='','Choisissez l\'objet du rendez-vous.']};
-  const errId={fPrenom:'ePrenom',fNom:'eNom',fEmail:'eEmail',fTel:'eTel',fMotif:'eMotif'};
-  function check(id){const el=document.getElementById(id),[ok,msg]=rules[id],good=ok(el.value);el.setAttribute('aria-invalid',!good);document.getElementById(errId[id]).textContent=good?'':msg;return good;}
-  Object.keys(rules).forEach(id=>document.getElementById(id).addEventListener('blur',()=>check(id)));
-  form.addEventListener('submit',e=>{
-    e.preventDefault();
-    let ok=Object.keys(rules).map(check).every(Boolean);
-    const rg=document.getElementById('fRgpd');document.getElementById('eRgpd').textContent=rg.checked?'':' Cochez cette case pour envoyer votre demande.';
-    ok=ok&&rg.checked;
-    if(!ok){const first=form.querySelector('[aria-invalid="true"]')||rg;first.focus();return;}
-    const d=document.getElementById('formDone');
-    d.innerHTML='<strong>Demande enregistrée</strong>Merci '+document.getElementById('fPrenom').value.trim().replace(/[<>&]/g,'')+'. Un clerc vous rappellera sous 48 heures ouvrées pour votre demande « '+document.getElementById('fMotif').value+' ». Dans cette version de démonstration, aucune donnée n\'est transmise.';
-    d.hidden=false;form.reset();
-  });
-
-  // Mentions légales
-  const dlg=document.getElementById('legal');
-  document.getElementById('openLegal').addEventListener('click',()=>dlg.showModal());
-  document.getElementById('closeLegal').addEventListener('click',()=>dlg.close());
-  dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close();});
-  document.getElementById('year').textContent=new Date().getFullYear();
-})();
-</script>
-
+  <script src="assets/js/main.js"></script>
 </body>
 </html>
