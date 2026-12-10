@@ -481,3 +481,10 @@ button:disabled { opacity: .7; cursor: wait; }
 .main-nav a { white-space: nowrap; }
 .site-header .container { gap: 24px; }
 @media (max-width: 1440px) { .header-cta { display: none; } }
+.topbar-right { display: flex; align-items: center; gap: 14px; }
+.topbar-cta { background: var(--bordeaux); color: #fff !important; text-decoration: none; font-weight: 600; padding: 5px 14px; border-radius: 2px; white-space: nowrap; }
+.topbar-cta:hover { background: #a3364a; }
+.logo-ndf { height: 70px; }
+@media (max-width: 1240px) { .topbar-hours { display: none; } }
+@media (max-width: 600px) { .logo-ndf { height: 52px; } .topbar .container > span:first-of-type:not(.topbar-hours) { display: none; } .topbar .container { justify-content: center; } }
+@media (max-width: 600px) { .topbar-cta { display: none; } }
