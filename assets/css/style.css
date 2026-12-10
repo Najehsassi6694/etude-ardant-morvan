@@ -329,7 +329,10 @@ textarea.form-control { min-height: 120px; resize: vertical; }
 .error { font-size: .84rem; color: #b3261e; min-height: 1.1em; }
 .consent { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; color: var(--muted); font-size: .9rem; }
 .consent input { margin-top: 5px; }
-.alert-success { border: 1px solid #2e7d4f; background: #eef7f1; color: #1d5235; padding: 16px 18px; border-radius: 3px; }
+.alert-success { border: 1px solid #2e7d4f; background: #eef7f1; color: #1d5235; padding: 16px 18px; border-radius: 3px; margin-bottom: 18px; }
+.alert-error { border: 1px solid #b3261e; background: #fbeeed; color: #7d1b15; padding: 16px 18px; border-radius: 3px; margin-bottom: 18px; }
+.honey { position: absolute; left: -10000px; width: 1px; height: 1px; opacity: 0; }
+button:disabled { opacity: .7; cursor: wait; }
 
 /* ---------- Contact ---------- */
 .contact-grid { display: grid; grid-template-columns: 1fr 1.4fr; gap: 50px; align-items: start; }

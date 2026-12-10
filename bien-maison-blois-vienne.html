@@ -142,7 +142,9 @@
           <h2>Demander une visite</h2>
           <p class="text-muted">Sophie Guérin, négociatrice<br><a href="tel:+33261914126">02 61 91 41 26</a></p>
           <div class="alert-success" id="visit-success" role="status" tabindex="-1" hidden></div>
+          <div class="alert-error" id="visit-failure" role="alert" tabindex="-1" hidden>L'envoi n'a pas abouti. Réessayez ou appelez le 02 61 91 41 26.</div>
           <form id="visit-form" novalidate data-ref="41012-MV-0217">
+            <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="form-group"><label for="v-nom">Nom et prénom *</label><input class="form-control" id="v-nom" name="nom" autocomplete="name"><span class="error" id="error-v-nom"></span></div>
             <div class="form-group"><label for="v-email">E-mail *</label><input class="form-control" id="v-email" name="email" type="email" autocomplete="email"><span class="error" id="error-v-email"></span></div>
             <div class="form-group"><label for="v-tel">Téléphone *</label><input class="form-control" id="v-tel" name="tel" type="tel" autocomplete="tel"><span class="error" id="error-v-tel"></span></div>

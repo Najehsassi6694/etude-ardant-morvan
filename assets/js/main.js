@@ -1,4 +1,31 @@
 /* Office notarial Ardant & Morvan - scripts du site */
+/* Envoi des formulaires par e-mail via le service FormSubmit */
+var FORM_ENDPOINT = 'https://formsubmit.co/ajax/72f90b693d813c3e20ad62965f7106de';
+
+function sendForm(subject, fields) {
+  var data = Object.assign({
+    _subject: subject,
+    _template: 'table',
+    _captcha: 'false'
+  }, fields);
+  return fetch(FORM_ENDPOINT, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+    body: JSON.stringify(data)
+  }).then(function (response) {
+    return response.json().then(function (json) {
+      if (!response.ok || String(json.success) !== 'true') throw new Error(json.message || 'Envoi impossible');
+      return json;
+    });
+  });
+}
+
+function setSending(button, sending) {
+  if (!button.dataset.label) button.dataset.label = button.textContent;
+  button.disabled = sending;
+  button.textContent = sending ? 'Envoi en cours…' : button.dataset.label;
+}
+
 document.addEventListener('DOMContentLoaded', function () {
 
   /* ---------- Menu mobile ---------- */
@@ -107,11 +134,33 @@ document.addEventListener('DOMContentLoaded', function () {
         if (!valid && ok) { field.focus(); ok = false; }
       });
       if (!ok) return;
+      if (visitForm.elements._honey && visitForm.elements._honey.value) return;
+
       var done = document.getElementById('visit-success');
-      done.textContent = 'Merci, votre demande de visite pour le bien ' + visitForm.dataset.ref + ' a bien été enregistrée. Sophie Guérin vous rappellera rapidement.';
-      done.hidden = false;
-      visitForm.hidden = true;
-      done.focus();
+      var fail = document.getElementById('visit-failure');
+      var btn = visitForm.querySelector('button[type="submit"]');
+      var email = document.getElementById('v-email').value.trim();
+      fail.hidden = true;
+      setSending(btn, true);
+
+      sendForm('Demande de visite : bien ' + visitForm.dataset.ref, {
+        'Bien': visitForm.dataset.ref + ' - ' + document.title.split(' | ')[0],
+        'Nom': document.getElementById('v-nom').value.trim(),
+        'E-mail': email,
+        'Téléphone': document.getElementById('v-tel').value.trim(),
+        'Message': document.getElementById('v-message').value.trim() || '-',
+        _replyto: email
+      }).then(function () {
+        done.textContent = 'Merci, votre demande de visite pour le bien ' + visitForm.dataset.ref + ' a bien été envoyée. Sophie Guérin vous rappellera rapidement.';
+        done.hidden = false;
+        visitForm.hidden = true;
+        done.focus();
+      }).catch(function () {
+        fail.hidden = false;
+        fail.focus();
+      }).then(function () {
+        setSending(btn, false);
+      });
     });
   }
 
@@ -233,12 +282,38 @@ document.addEventListener('DOMContentLoaded', function () {
         return;
       }
 
+      // Champ piège invisible : rempli uniquement par les robots
+      if (form.elements._honey && form.elements._honey.value) return;
+
       var success = document.getElementById('form-success');
-      success.textContent = 'Merci ' + form.elements.prenom.value.trim() + ', votre demande « ' + form.elements.objet.value +
-        ' » a bien été enregistrée. Un collaborateur de l\'office vous recontactera sous 48 heures ouvrées.';
-      success.hidden = false;
-      form.reset();
-      success.focus();
+      var failure = document.getElementById('form-failure');
+      var button = form.querySelector('button[type="submit"]');
+      var prenom = form.elements.prenom.value.trim();
+      var objet = form.elements.objet.value;
+      failure.hidden = true;
+      setSending(button, true);
+
+      sendForm('Demande de rendez-vous : ' + objet, {
+        'Prénom': prenom,
+        'Nom': form.elements.nom.value.trim(),
+        'E-mail': form.elements.email.value.trim(),
+        'Téléphone': form.elements.telephone.value.trim(),
+        'Objet': objet,
+        'Notaire souhaité': form.elements.notaire.value,
+        'Message': form.elements.message.value.trim() || '-',
+        _replyto: form.elements.email.value.trim()
+      }).then(function () {
+        success.textContent = 'Merci ' + prenom + ', votre demande « ' + objet +
+          ' » a bien été envoyée. Un collaborateur de l\'office vous recontactera sous 48 heures ouvrées.';
+        success.hidden = false;
+        form.reset();
+        success.focus();
+      }).catch(function () {
+        failure.hidden = false;
+        failure.focus();
+      }).then(function () {
+        setSending(button, false);
+      });
     });
   }
 });

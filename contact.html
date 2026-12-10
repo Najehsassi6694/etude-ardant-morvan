@@ -116,7 +116,9 @@
         <h2>Demande de rendez-vous</h2>
         <p class="text-muted">Remplissez ce formulaire : un collaborateur vous rappelle sous 48 heures ouvrées pour fixer un rendez-vous à l'office ou en visioconférence.</p>
         <div class="alert-success" id="form-success" role="status" tabindex="-1" hidden></div>
+        <div class="alert-error" id="form-failure" role="alert" tabindex="-1" hidden>L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou appelez l'office au 02 61 91 41 20.</div>
         <form id="contact-form" novalidate>
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
           <div class="form-grid">
             <div class="form-group">
               <label for="prenom">Prénom *</label>

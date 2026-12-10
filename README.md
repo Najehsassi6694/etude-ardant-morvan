@@ -10,7 +10,7 @@ Site vitrine d'une étude notariale fictive située à Blois, réalisé dans le 
 - Domaines d'intervention, questions fréquentes, actualités
 - Annonces immobilières avec filtres, tri et fiche détaillée par bien (DPE/GES, calcul des mensualités, demande de visite)
 - Simulateur de frais d'acquisition (ancien/neuf, primo-accédant, mobilier) et tarifs réglementés
-- Formulaire de rendez-vous avec validation des champs
+- Formulaires de rendez-vous et de demande de visite : validation des champs et envoi par e-mail (FormSubmit), protection anti-spam
 - Mentions légales, page 404, sitemap et données structurées
 
 ## Technique
