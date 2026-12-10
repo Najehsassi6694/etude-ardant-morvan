@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frais d'acquisition | Ardant & Morvan, notaires à Blois</title>
+  <meta name="description" content="Simulateur des frais de notaire pour l'achat d'un bien ancien ou neuf, et tarifs réglementés des notaires.">
+  <meta name="theme-color" content="#1f3352">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:title" content="Frais d'acquisition | Ardant & Morvan, notaires à Blois">
+  <meta property="og:description" content="Simulateur des frais de notaire pour l'achat d'un bien ancien ou neuf, et tarifs réglementés des notaires.">
+  <meta property="og:image" content="https://najehsassi6694.github.io/etude-ardant-morvan/images/loire.jpg">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/style.css?v=19412f16">
+  <link rel="stylesheet" href="assets/css/theme.css?v=a9e16187">
+</head>
+<body class="theme-im">
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+
+  <header class="site-header">
+    <div class="container im-bar">
+      <a class="im-logo" href="index.html" aria-label="Accueil - Office notarial Ardant &amp; Morvan">
+        <img src="assets/img/notaires-de-france-blanc.svg" alt="Notaires de France" width="58" height="54">
+        <span><strong>Ardant &amp; Morvan</strong><small>Notaires · Blois</small></span>
+      </a>
+      <nav class="main-nav" id="menu-principal" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="office.html">L'office</a></li>
+          <li><a href="expertises.html">Expertises</a></li>
+          <li><a href="annonces.html">Annonces</a></li>
+          <li><a href="frais.html" aria-current="page">Simulateur de frais</a></li>
+          <li><a href="actualites.html">Actualités</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+      <a class="im-cta" href="contact.html#rendez-vous">Rendez-vous</a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Ouvrir le menu">
+          <svg width="22" height="16" viewBox="0 0 22 16" aria-hidden="true"><path d="M0 1h22M0 8h22M0 15h22" stroke="currentColor" stroke-width="2"/></svg>
+          <span>Menu</span>
+        </button>
+    </div>
+  </header>
+
+  <main id="contenu">
+  <section class="page-banner" style="background-image:url('images/redaction.jpg')">
+    <div class="container">
+      <h1>Frais d'acquisition</h1>
+      <p class="breadcrumb"><a href="index.html">Accueil</a> / Frais d'acquisition</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-title">
+        <h2>Simulateur de frais de notaire</h2>
+        <p>Les « frais de notaire » sont composés en grande partie de taxes reversées à l'État et aux collectivités. La rémunération du notaire n'en représente qu'une petite part.</p>
+      </div>
+      <div class="simulator">
+        <form class="sim-panel" id="simulator-form">
+          <div class="form-group">
+            <label for="sim-price">Prix du bien (en euros)</label>
+            <input class="form-control" id="sim-price" name="prix" inputmode="numeric" value="250 000">
+          </div>
+          <div class="form-group">
+            <span class="label">Type de bien</span>
+            <div class="radio-row">
+              <label><input type="radio" name="type" value="ancien" checked> Ancien</label>
+              <label><input type="radio" name="type" value="neuf"> Neuf (moins de 5 ans)</label>
+            </div>
+          </div>
+          <div class="form-group" id="sim-first-buy-row">
+            <span class="label">Achat d'une première résidence principale ?</span>
+            <div class="radio-row">
+              <label><input type="radio" name="primo" value="non" checked> Non</label>
+              <label><input type="radio" name="primo" value="oui"> Oui</label>
+            </div>
+            <span class="help">Les primo-accédants restent au taux départemental de 4,5 % au lieu de 5 %.</span>
+          </div>
+          <div class="form-group">
+            <label for="sim-furniture">Valeur du mobilier inclus (facultatif)</label>
+            <input class="form-control" id="sim-furniture" name="mobilier" inputmode="numeric" value="0">
+            <span class="help">Cuisine équipée, meubles : leur valeur n'est pas taxée.</span>
+          </div>
+          <button class="btn btn-primary" type="submit">Calculer</button>
+        </form>
+        <div class="sim-result" aria-live="polite">
+          <h2>Estimation de vos frais</h2>
+          <div class="sim-total" id="sim-total">-</div>
+          <p class="sim-percent" id="sim-percent"></p>
+          <table class="sim-detail">
+            <tr><td>Droits de mutation<small id="sim-taxes-label"></small></td><td id="sim-taxes">-</td></tr>
+            <tr><td>Émoluments du notaire<small>Tarif réglementé, TVA incluse</small></td><td id="sim-fees">-</td></tr>
+            <tr><td>Débours et formalités<small>Documents d'urbanisme, cadastre, état hypothécaire</small></td><td id="sim-disbursements">-</td></tr>
+            <tr><td>Contribution de sécurité immobilière<small>0,10 % du prix</small></td><td id="sim-csi">-</td></tr>
+          </table>
+          <p class="sim-warning">Estimation indicative, hors frais liés au prêt. Votre notaire vous remettra un décompte précis avant la signature.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-grey" id="honoraires">
+    <div class="container two-cols" style="align-items:start">
+      <div>
+        <h2>Nos honoraires</h2>
+        <p>Pour la plupart des actes, la rémunération du notaire est fixée par l'État : c'est l'émolument, identique dans tous les offices de France.</p>
+        <p>Pour une vente immobilière, il est calculé en pourcentage du prix, par tranches. Une remise pouvant aller jusqu'à 20 % peut s'appliquer sur la part du prix supérieure à 100 000 €.</p>
+        <p>Pour les prestations de conseil qui ne relèvent pas d'un tarif réglementé, nos honoraires sont fixés à l'avance, par écrit, avec votre accord.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <caption>Émolument de vente (hors taxes)</caption>
+          <thead><tr><th>Tranche du prix</th><th>Taux</th></tr></thead>
+          <tbody>
+            <tr><td>De 0 à 6 500 €</td><td class="num">3,870 %</td></tr>
+            <tr><td>De 6 500 à 17 000 €</td><td class="num">1,596 %</td></tr>
+            <tr><td>De 17 000 à 60 000 €</td><td class="num">1,064 %</td></tr>
+            <tr><td>Au-delà de 60 000 €</td><td class="num">0,799 %</td></tr>
+          </tbody>
+        </table>
+        <table class="data-table">
+          <caption>Exemples d'actes à tarif fixe (ordre de grandeur, TTC)</caption>
+          <tbody>
+            <tr><td>Contrat de mariage simple</td><td class="num">environ 230 €</td></tr>
+            <tr><td>PACS</td><td class="num">environ 125 €</td></tr>
+            <tr><td>Testament authentique</td><td class="num">environ 140 €</td></tr>
+            <tr><td>Acte de notoriété</td><td class="num">environ 70 €</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-cols">
+        <div>
+          <img class="footer-ndf" src="assets/img/notaires-de-france-blanc.svg" alt="Notaires de France" width="64" height="60">
+          <h4>Office notarial Ardant &amp; Morvan</h4>
+          <p>SELARL titulaire d'un office notarial<br>11, rue des Écritoires<br>41000 Blois</p>
+          <p>Tél. 02 61 91 41 20</p>
+        </div>
+        <div>
+          <h4>L'office</h4>
+          <ul>
+            <li><a href="office.html">Présentation</a></li>
+            <li><a href="office.html#equipe">L'équipe</a></li>
+            <li><a href="frais.html#honoraires">Honoraires</a></li>
+            <li><a href="actualites.html">Actualités</a></li>
+            <li><a href="faq.html">Questions fréquentes</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>
+            <li><a href="expertises.html">Expertises</a></li>
+            <li><a href="annonces.html">Biens à vendre</a></li>
+            <li><a href="frais.html">Simulateur de frais</a></li>
+            <li><a href="contact.html#rendez-vous">Rendez-vous</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Horaires</h4>
+          <p>Lundi au jeudi : 9 h – 12 h 30, 14 h – 18 h<br>Vendredi : 9 h – 12 h 30, 14 h – 17 h<br>Samedi : sur rendez-vous</p>
+          <a class="visio-badge visio-footer" href="actualites.html#signature-distance">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5"/></svg>
+          <span><strong>Office équipé</strong> visioconférence<small>Signature d'actes à distance</small></span>
+        </a>
+        </div>
+      </div>
+      <div class="footer-social">
+        <span>Suivez les Notaires de France</span>
+        <ul class="social social-footer">
+            <li><a href="https://www.facebook.com/notairesdefrance" target="_blank" rel="noopener" aria-label="Notaires de France sur Facebook (nouvelle fenêtre)"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg></a></li>
+            <li><a href="https://x.com/Notaires_CSN" target="_blank" rel="noopener" aria-label="Notaires de France sur X (nouvelle fenêtre)"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.8 3h3.1l-6.8 7.7L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.2-8.3L1.9 3h6.4l4.4 5.8L17.8 3zm-1.1 16.2h1.7L7.4 4.7H5.6l11.1 14.5z"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/company/notaires-de-france/" target="_blank" rel="noopener" aria-label="Notaires de France sur LinkedIn (nouvelle fenêtre)"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6h.1c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5z"/></svg></a></li>
+            <li><a href="https://www.youtube.com/user/NotairesdeFrance1" target="_blank" rel="noopener" aria-label="Notaires de France sur YouTube (nouvelle fenêtre)"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.2 3.6-6.2 3.6z"/></svg></a></li>
+          </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> Ardant &amp; Morvan, notaires associés. CRPCEN 41012.</span>
+        <span><a href="mentions-legales.html">Mentions légales</a> &nbsp;|&nbsp; Étude fictive réalisée dans le cadre d'un test technique</span>
+      </div>
+    </div>
+  </footer>
+
+  <a class="back-to-top" href="#contenu" aria-label="Revenir en haut de la page">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+  </a>
+
+  <script src="assets/js/main.js?v=ca230b6e"></script>
+</body>
+</html>

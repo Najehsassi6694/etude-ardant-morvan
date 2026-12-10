@@ -317,3 +317,62 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 });
+
+/* ---------- Apparition des blocs au défilement ---------- */
+document.addEventListener('DOMContentLoaded', function () {
+  var items = document.querySelectorAll('[data-reveal]');
+  if (!items.length) return;
+  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    items.forEach(function (el) { el.classList.add('is-in'); });
+    return;
+  }
+  var observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+  document.documentElement.classList.add('reveal-ready');
+  items.forEach(function (el) { observer.observe(el); });
+});
+
+/* ---------- Ouvert ou fermé en ce moment (heure de Paris) ---------- */
+document.addEventListener('DOMContentLoaded', function () {
+  var targets = document.querySelectorAll('[data-open-status]');
+  if (!targets.length) return;
+
+  // Créneaux d'ouverture en minutes, du dimanche (0) au samedi (6)
+  var slots = { 1: [[540, 750], [840, 1080]], 2: [[540, 750], [840, 1080]], 3: [[540, 750], [840, 1080]],
+    4: [[540, 750], [840, 1080]], 5: [[540, 750], [840, 1020]] };
+  var days = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  var hhmm = function (m) { var h = Math.floor(m / 60), r = m % 60; return h + ' h' + (r ? ' ' + (r < 10 ? '0' : '') + r : ''); };
+
+  var parts = new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' })
+    .formatToParts(new Date());
+  var get = function (t) { return (parts.find(function (p) { return p.type === t; }) || {}).value; };
+  var day = ['dim.', 'lun.', 'mar.', 'mer.', 'jeu.', 'ven.', 'sam.'].indexOf(get('weekday'));
+  var now = parseInt(get('hour'), 10) * 60 + parseInt(get('minute'), 10);
+
+  var open = false, text = '';
+  (slots[day] || []).forEach(function (s) {
+    if (now >= s[0] && now < s[1]) { open = true; text = 'Ouvert, ferme à ' + hhmm(s[1]); }
+  });
+  if (!open) {
+    for (var i = 0; i < 8 && !text; i++) {
+      var d = (day + i) % 7;
+      (slots[d] || []).some(function (s) {
+        if (i > 0 || s[0] > now) {
+          text = 'Fermé, ouvre ' + (i === 0 ? "aujourd'hui" : i === 1 ? 'demain' : days[d]) + ' à ' + hhmm(s[0]);
+          return true;
+        }
+        return false;
+      });
+    }
+  }
+  targets.forEach(function (el) {
+    el.textContent = text;
+    el.classList.toggle('is-open', open);
+  });
+});
