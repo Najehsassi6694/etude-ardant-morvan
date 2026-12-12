@@ -2,10 +2,15 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Mentions légales | Ardant & Morvan, notaires à Blois</title>
   <meta name="description" content="Mentions légales et politique de confidentialité du site de l'office notarial Ardant & Morvan.">
-  <meta name="theme-color" content="#1f3352">
+  <meta name="theme-color" content="#12161c">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="assets/icons/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Ardant Morvan">
+  <script>if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) document.documentElement.classList.add('is-app');</script>
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Mentions légales | Ardant & Morvan, notaires à Blois">
@@ -14,7 +19,7 @@
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/style.css?v=19412f16">
-  <link rel="stylesheet" href="assets/css/theme.css?v=a9e16187">
+  <link rel="stylesheet" href="assets/css/theme.css?v=3d2caf7c">
 </head>
 <body class="theme-im">
   <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -88,6 +93,7 @@
             <li><a href="frais.html#honoraires">Honoraires</a></li>
             <li><a href="actualites.html">Actualités</a></li>
             <li><a href="faq.html">Questions fréquentes</a></li>
+            <li><button class="footer-install" type="button" data-install>Installer l'application</button></li>
           </ul>
         </div>
         <div>
@@ -129,5 +135,34 @@
   </a>
 
   <script src="assets/js/main.js?v=ca230b6e"></script>
+
+  <nav class="app-tabs" aria-label="Navigation de l'application">
+    <a href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span>Accueil</span></a>
+    <a href="annonces.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><span>Biens</span></a>
+    <a href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="1"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Rendez-vous</span></a>
+    <a href="frais.html"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8 7h8M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg><span>Frais</span></a>
+    <a href="tel:+33261914120"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2"/></svg><span>Appeler</span></a>
+  </nav>
+  <div class="offline-bar" id="offline-bar" role="status" hidden>Hors connexion : l'envoi des formulaires est indisponible</div>
+  <dialog class="install-help" id="install-help" aria-labelledby="install-title">
+    <h2 id="install-title">Installer l'application</h2>
+    <ol data-platform="ios">
+      <li>Ouvrez cette page dans Safari.</li>
+      <li>Touchez le bouton Partager.</li>
+      <li>Choisissez «&nbsp;Sur l'écran d'accueil&nbsp;», puis «&nbsp;Ajouter&nbsp;».</li>
+    </ol>
+    <ol data-platform="android">
+      <li>Ouvrez cette page dans Chrome.</li>
+      <li>Touchez le menu ⋮ en haut à droite.</li>
+      <li>Choisissez «&nbsp;Ajouter à l'écran d'accueil&nbsp;» ou «&nbsp;Installer l'application&nbsp;».</li>
+    </ol>
+    <ol data-platform="desktop">
+      <li>Ouvrez cette page dans Chrome ou Edge.</li>
+      <li>Cliquez sur l'icône d'installation, à droite dans la barre d'adresse.</li>
+      <li>Confirmez avec «&nbsp;Installer&nbsp;».</li>
+    </ol>
+    <button class="btn btn-primary" type="button" data-close>Fermer</button>
+  </dialog>
+  <script src="assets/js/app.js?v=4739ca13"></script>
 </body>
 </html>

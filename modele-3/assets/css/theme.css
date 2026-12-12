@@ -151,3 +151,50 @@
   .theme-im .im-quick small { display: none; }
   .theme-im .im-track { font-size: 1.4rem; }
 }
+
+/* Les conteneurs placés dans une section flexible gardent la largeur de la grille */
+.theme-im .page-banner > .container, .theme-im .im-hero > .container { width: 100%; }
+@media (max-width: 960px) { .theme-im .site-header, .theme-im.is-home .site-header { box-shadow: none; } }
+.theme-im .im-hero .im-eyebrow { color: #fff; font-weight: 600; text-shadow: 0 1px 10px rgba(11, 14, 18, .6); }
+
+/* =========================================================
+   Application installable
+   ========================================================= */
+.theme-im [hidden] { display: none !important; }
+.theme-im .app-section { background: var(--navy); color: #fff; padding: 90px 0; }
+.theme-im .app-grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 60px; align-items: center; }
+.theme-im .app-section h2 { color: #fff; margin-bottom: 16px; }
+.theme-im .app-section p { color: rgba(255, 255, 255, .8); max-width: 540px; }
+.theme-im .app-list { list-style: none; padding: 0; margin: 24px 0 30px; }
+.theme-im .app-list li { padding: 12px 0; border-bottom: 1px solid rgba(255, 255, 255, .12); color: rgba(255, 255, 255, .88); }
+.theme-im .app-icon { justify-self: center; text-align: center; color: rgba(255, 255, 255, .75); font-size: .9rem; }
+.theme-im .app-icon img { display: block; width: 190px; height: 190px; border-radius: 42px; border: 1px solid rgba(201, 169, 110, .35); margin: 0 auto 14px; box-shadow: 0 24px 60px rgba(0, 0, 0, .45); }
+.theme-im .app-done { display: none; color: var(--gold); font-weight: 600; }
+.is-installed .theme-im .app-done { display: block; }
+.is-installed .theme-im .app-section [data-install] { display: none; }
+.theme-im .footer-install { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; }
+
+.theme-im .install-help { border: 0; padding: 32px; max-width: 440px; width: calc(100% - 32px); color: var(--text); background: #fff; }
+.theme-im .install-help::backdrop { background: rgba(11, 14, 18, .7); }
+.theme-im .install-help h2 { font-size: 1.9rem; }
+.theme-im .install-help ol { padding-left: 20px; margin: 0 0 24px; }
+.theme-im .install-help li { margin-bottom: 10px; }
+
+.theme-im .offline-bar { position: fixed; left: 50%; transform: translateX(-50%); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 60; width: max-content; max-width: calc(100% - 32px); background: var(--gold); color: var(--navy); font-size: .88rem; font-weight: 600; padding: 10px 18px; }
+
+/* Barre d'onglets, visible seulement dans l'application sur téléphone et tablette */
+.theme-im .app-tabs { display: none; }
+.is-app .theme-im .app-section, .is-app .theme-im .footer-install { display: none; }
+@media (max-width: 960px) {
+  .theme-im .app-grid { grid-template-columns: 1fr; gap: 44px; }
+  .is-app .theme-im .app-tabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; display: grid; grid-template-columns: repeat(5, 1fr); background: var(--navy); border-top: 1px solid rgba(255, 255, 255, .1); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .theme-im .app-tabs a { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 60px; color: rgba(255, 255, 255, .72); font-size: .7rem; font-weight: 500; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+  .theme-im .app-tabs svg { width: 22px; height: 22px; stroke: currentColor; }
+  .theme-im .app-tabs a[aria-current="page"] { color: var(--gold); }
+  .theme-im .app-tabs a:active { color: #fff; }
+  .is-app .theme-im .site-footer { padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  .is-app .theme-im .back-to-top { bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  .is-app .theme-im .offline-bar { bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+}
+.is-app .theme-im .site-header { padding-top: env(safe-area-inset-top, 0px); }
+@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }
